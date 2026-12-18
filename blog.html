@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog de Experiencias · BUYANDRENT24</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics G-3YF8WQ5N8V -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YF8WQ5N8V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YF8WQ5N8V');
+  </script>
+
+  <style>
+    :root {
+      --navy: #14213D;
+      --navy-2: #1E3056;
+      --gold: #FCA311;
+      --gold-hover: #e59005;
+      --bg-canvas: #F3F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --radius-card: 20px;
+      --shadow-card: 0 12px 30px -12px rgba(20, 33, 61, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      color: #fff;
+      border-bottom: 3px solid var(--gold);
+      padding: 12px 24px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+
+    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.1; }
+    .brand span { font-size: 0.7rem; color: rgba(255, 255, 255, 0.75); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 9px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-gold { background: var(--gold); color: #0F172A; }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-sm { padding: 6px 12px; font-size: 0.78rem; border-radius: 9px; }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 40px 24px 48px;
+      text-align: center;
+    }
+
+    .hero-inner { max-width: 780px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(252, 163, 17, 0.18);
+      color: var(--gold);
+      border: 1px solid rgba(252, 163, 17, 0.45);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); font-weight: 800; margin-bottom: 8px; }
+    .hero p { color: rgba(255, 255, 255, 0.84); font-size: 0.95rem; }
+
+    .container {
+      max-width: 1020px;
+      width: 100%;
+      margin: -24px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .toolbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 380px;
+      padding: 9px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .search-input:focus { outline: none; border-color: var(--gold); background: #fff; }
+
+    .posts-count-pill {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(252, 163, 17, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .posts-feed { display: flex; flex-direction: column; gap: 22px; }
+
+    .post-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .post-body { padding: 22px 24px; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .post-meta-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .post-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(252, 163, 17, 0.18);
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .post-author { font-size: 0.78rem; font-weight: 700; color: var(--navy); }
+    .post-date { font-size: 0.78rem; font-weight: 600; color: var(--text-muted); }
+
+    .post-title { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 10px; line-height: 1.28; }
+
+    .post-text { font-size: 0.95rem; color: var(--text-main); white-space: pre-line; margin-bottom: 14px; }
+
+    .post-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .post-gallery img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+
+    .empty-state {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .error-state {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: var(--radius-card);
+      padding: 28px 24px;
+      text-align: center;
+      color: #991b1b;
+      font-size: 0.9rem;
+    }
+    .error-state code { display: block; margin-top: 8px; font-size: 0.8rem; word-break: break-word; }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 14px; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: var(--gold);
+      color: #0F172A;
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #fff;
+      padding: 24px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.84rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer a { color: var(--gold); text-decoration: none; font-weight: 700; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .post-body { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <img src="/img/logotipo.jpeg" alt="BUYANDRENT24" onerror="this.style.display='none'" />
+        <div>
+          <h1>BUYANDRENT24</h1>
+          <span>+15 Años · Todo Panamá</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="somos.html" class="nav-link">Conócenos</a>
+        <a href="catalog.html" class="nav-link">Propiedades</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="contact.html" class="nav-link">Contacto</a>
+        <a href="myaccount.html" class="nav-link">Mi Cuenta</a>
+        <a href="https://wa.me/50765955195" target="_blank" rel="noopener" class="btn btn-gold btn-sm">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="hero-badge">Blog de Experiencias</span>
+      <h2>Lugares, guías y novedades en Panamá</h2>
+      <p>Publicaciones oficiales del equipo de BUYANDRENT24.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <input
+        type="text"
+        id="blog-search"
+        class="search-input"
+        placeholder="Buscar por título, categoría o descripción..."
+        oninput="renderPosts()"
+      />
+      <span id="posts-count-badge" class="posts-count-pill">0 publicaciones</span>
+    </div>
+
+    <div id="blog-feed" class="posts-feed">
+      <div class="empty-state">Cargando publicaciones...</div>
+    </div>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="Vista ampliada" onclick="event.stopPropagation()" />
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <strong>BUYANDRENT24</strong> · +15 años de experiencia en bienes raíces en todo Panamá
+        <span style="display:block; color:rgba(255,255,255,0.75); font-size:0.8rem; margin-top:2px;">
+          San Carlos, The Village Beach Residence, Panamá Oeste · +507 6595-5195 / +507 6420-6140
+        </span>
+      </div>
+      <div>
+        Correo: <a href="mailto:info@buyandrent24.com">info@buyandrent24.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7S33eOlF5BkH27bhtEn5rrQ93DnUmFbI",
+      authDomain: "buyandrent24-4f443.firebaseapp.com",
+      projectId: "buyandrent24-4f443",
+      storageBucket: "buyandrent24-4f443.firebasestorage.app",
+      messagingSenderId: "379375069269",
+      appId: "1:379375069269:web:a29748f130ea8942ef0cdc",
+      measurementId: "G-3YF8WQ5N8V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Debe ser igual que en dashboard.html
+    const BLOG_COLLECTION = "blog_posts";
+    const isBlogDoc = (d) => BLOG_COLLECTION !== "site_settings" || d.docType === "blog";
+
+    let allPosts = [];
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    function postMs(post) {
+      // Sin createdAt (escritura pendiente) => se muestra primero
+      return post.createdAt && post.createdAt.toDate ? post.createdAt.toDate().getTime() : Number.MAX_SAFE_INTEGER;
+    }
+
+    window.openLightbox = (src) => {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+    window.closeLightbox = () => {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lightbox-img").src = "";
+    };
+
+    window.renderPosts = () => {
+      const q = (document.getElementById("blog-search").value || "").toLowerCase().trim();
+      const feed = document.getElementById("blog-feed");
+      const badge = document.getElementById("posts-count-badge");
+
+      const filtered = allPosts.filter(post => {
+        if (post.active === false) return false;
+        if (!q) return true;
+        const hay = `${post.title || ""} ${post.category || ""} ${post.author || ""} ${post.description || ""} ${post.content || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      badge.textContent = `${filtered.length} publicacion${filtered.length === 1 ? "" : "es"}`;
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="empty-state">No hay publicaciones en el blog por el momento.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(post => {
+        const dateStr = post.createdAt && post.createdAt.toDate
+          ? post.createdAt.toDate().toLocaleDateString("es-PA", { year: "numeric", month: "long", day: "numeric" })
+          : "Reciente";
+        const bodyText = post.description || post.content || post.excerpt || "";
+        const imgs = Array.isArray(post.images) && post.images.length
+          ? post.images
+          : (post.coverImage ? [post.coverImage] : []);
+
+        return `
+          <article class="post-card">
+            <div class="post-body">
+              <div class="post-meta">
+                <div class="post-meta-left">
+                  ${post.category ? `<span class="post-badge">${escapeHtml(post.category)}</span>` : ""}
+                  ${post.author ? `<span class="post-author">✒️ ${escapeHtml(post.author)}</span>` : ""}
+                </div>
+                <span class="post-date">${escapeHtml(dateStr)}</span>
+              </div>
+              <h3 class="post-title">${escapeHtml(post.title || "")}</h3>
+              <p class="post-text">${escapeHtml(bodyText)}</p>
+              ${imgs.length ? `
+                <div class="post-gallery">
+                  ${imgs.map((src, i) => `
+                    <img src="${escapeAttr(src)}" alt="Foto ${i + 1}" loading="lazy" onclick="openLightbox('${escapeAttr(src)}')" />
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    // Sin orderBy en la consulta: así NUNCA se descarta una entrada por falta de createdAt.
+    // El orden (más reciente primero) se hace aquí en el navegador.
+    onSnapshot(
+      collection(db, BLOG_COLLECTION),
+      (snap) => {
+        allPosts = snap.docs
+          .map(d => ({ id: d.id, ...d.data() }))
+          .filter(isBlogDoc)
+          .sort((a, b) => postMs(b) - postMs(a));
+        renderPosts();
+      },
+      (err) => {
+        console.error("Blog Firestore error:", err);
+        document.getElementById("posts-count-badge").textContent = "0 publicaciones";
+        document.getElementById("blog-feed").innerHTML =
+          `<div class="error-state"><strong>No se pudieron cargar las publicaciones.</strong>
+           <code>${escapeHtml(err.code || "error")}: ${escapeHtml(err.message || "")}</code></div>`;
+      }
+    );
+  </script>
+</body>
+</html>

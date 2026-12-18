@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="seo-title">Catálogo de Propiedades | BUYANDRENT24 – Bienes Raíces en Panamá</title>
+  <meta name="description" id="seo-desc" content="Explora el catálogo completo de propiedades en Panamá de BUYANDRENT24 con más de 15 años de experiencia: playa, montaña, ciudad, terrenos, fincas y proyectos en venta o alquiler." />
+  <meta name="keywords" content="catalogo propiedades panama, terrenos en panama, fincas en panama, proyectos inmobiliarios panama, casas y apartamentos panama, buyandrent24" />
+  <meta property="og:title" content="Catálogo de Propiedades | BUYANDRENT24 Panamá" />
+  <meta property="og:description" content="Más de 15 años de experiencia en bienes raíces en Panamá: playa, montaña, ciudad, terrenos, fincas y proyectos en venta, alquiler, vacacional e inversión." />
+  <meta property="og:image" content="/img/logotipo.jpeg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/img/logotipo.jpeg" type="image/jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YF8WQ5N8V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YF8WQ5N8V');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "BUYANDRENT24",
+    "image": "/img/logotipo.jpeg",
+    "email": "info@buyandrent24.com",
+    "telephone": "+50765955195",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "The Village Beach Residence, San Carlos",
+      "addressRegion": "Panamá Oeste",
+      "addressCountry": "PA"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --blanco: #FFFFFF;
+      --gris-suave: #F6F7F9;
+      --borde: #E5E7EB;
+      --azul: #14213D;
+      --azul-hover: #1E315C;
+      --amarillo: #FCA311;
+      --amarillo-hover: #E59208;
+      --wa-verde: #25D366;
+      --wa-verde-hover: #1EBE5D;
+      --texto: #111827;
+      --texto-sec: #6B7280;
+      --radio: 16px;
+      --sombra: 0 10px 30px rgba(20, 33, 61, 0.06);
+      --sombra-lg: 0 22px 50px rgba(20, 33, 61, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--blanco);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.01em;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--azul);
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--amarillo);
+    }
+
+    .brand-name { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { display: block; font-size: 0.66rem; font-weight: 700; color: var(--amarillo); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--amarillo); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--gris-suave);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--texto-sec);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--azul); color: var(--blanco); }
+    .btn-primary:hover { background: var(--azul-hover); transform: translateY(-1px); }
+
+    .btn-gold { background: var(--amarillo); color: var(--azul); }
+    .btn-gold:hover { background: var(--amarillo-hover); transform: translateY(-1px); }
+
+    .btn-wa {
+      background: var(--wa-verde);
+      color: var(--blanco);
+      border-color: var(--wa-verde);
+    }
+    .btn-wa:hover {
+      background: var(--wa-verde-hover);
+      border-color: var(--wa-verde-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline { background: var(--blanco); color: var(--azul); border-color: var(--borde); }
+    .btn-outline:hover { border-color: var(--azul); }
+
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      background: var(--gris-suave);
+      border: 1px solid var(--borde);
+      color: var(--azul);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ================= BANNER SUPERIOR ================= */
+    .page-banner {
+      background: linear-gradient(125deg, var(--azul) 0%, #0D1629 100%);
+      color: var(--blanco);
+      padding: 52px 0 68px;
+    }
+
+    .page-banner span {
+      display: inline-block;
+      background: rgba(252, 163, 17, 0.16);
+      color: var(--amarillo);
+      border: 1px solid rgba(252, 163, 17, 0.35);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 { font-size: clamp(2.15rem, 4.5vw, 3.25rem); line-height: 1.08; margin-bottom: 10px; }
+    .page-banner p { color: rgba(255, 255, 255, 0.84); max-width: 720px; font-size: 0.96rem; }
+
+    /* ================= PANEL DE FILTROS + CHIPS DE CATEGORÍA ================= */
+    .filter-wrapper {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 22px;
+      margin-top: -36px;
+      position: relative;
+      z-index: 10;
+      box-shadow: var(--sombra-lg);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--borde);
+      background: var(--gris-suave);
+      color: var(--azul);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: var(--azul);
+    }
+
+    .cat-pill.active {
+      background: var(--azul);
+      color: var(--blanco);
+      border-color: var(--azul);
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--texto-sec);
+      margin-bottom: 6px;
+    }
+
+    .price-pill {
+      background: rgba(252, 163, 17, 0.16);
+      color: var(--azul);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--gris-suave);
+      color: var(--texto);
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--amarillo);
+      background: var(--blanco);
+    }
+
+    .price-control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .price-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--borde);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .price-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      border: 2.5px solid var(--azul);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(20, 33, 61, 0.25);
+    }
+
+    .price-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--amarillo);
+      border: 2.5px solid var(--azul);
+      cursor: pointer;
+    }
+
+    /* ================= LISTADO DEL CATÁLOGO ================= */
+    .section { padding: 48px 0 78px; }
+
+    .catalog-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .results-count {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--azul);
+    }
+
+    .catalog-search-box {
+      width: 280px;
+      max-width: 100%;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .prop-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .prop-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--sombra-lg);
+    }
+
+    .prop-gallery-top {
+      position: relative;
+      height: 245px;
+      background: var(--gris-suave);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .prop-gallery-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .prop-gallery-top:hover img { transform: scale(1.03); }
+
+    .expand-chip {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(20, 33, 61, 0.86);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .prop-modality-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--azul);
+      color: var(--blanco);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      max-width: 62%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .prop-cat-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--amarillo);
+      color: var(--azul);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .thumb-strip {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--gris-suave);
+      border-bottom: 1px solid var(--borde);
+      overflow-x: auto;
+    }
+
+    .thumb-dot {
+      width: 48px;
+      height: 36px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      background: none;
+      flex-shrink: 0;
+    }
+
+    .thumb-dot.active { border-color: var(--amarillo); }
+    .thumb-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .prop-content {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .prop-location {
+      font-size: 0.8rem;
+      color: var(--texto-sec);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .prop-title {
+      font-size: 1.5rem;
+      color: var(--azul);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .prop-desc {
+      font-size: 0.88rem;
+      color: var(--texto-sec);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .prop-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--azul);
+      margin-bottom: 14px;
+    }
+
+    .prop-price small {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--texto-sec);
+    }
+
+    .prop-dual-price {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-sec);
+      margin-top: 2px;
+    }
+
+    .prop-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ================= MODAL DETALLE Y SOLICITUD ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 22, 41, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      padding: 20px;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--blanco);
+      width: 100%;
+      max-width: 780px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra-lg);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-hero-img {
+      position: relative;
+      height: 340px;
+      background: var(--gris-suave);
+      cursor: zoom-in;
+    }
+
+    .modal-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--azul);
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .modal-body { padding: 24px; }
+
+    .rental-box {
+      background: var(--gris-suave);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 5px;
+    }
+
+    /* ================= LIGHTBOX EXPANDIDO ================= */
+    .lightbox-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.95);
+      z-index: 900;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-backdrop.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 95vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .lightbox-close-top {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* ================= BOTÓN FLOTANTE ÚNICO DE WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--wa-verde);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.42);
+      z-index: 400;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-float:hover { transform: scale(1.07); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    /* ================= AVISO DE COOKIES ================= */
+    .cookie-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 22, 41, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 800;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cookie-overlay.show { display: flex; }
+
+    .cookie-card {
+      background: var(--blanco);
+      border: 1.5px solid var(--amarillo);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: var(--sombra-lg);
+    }
+
+    .cookie-card h3 { font-size: 1.65rem; color: var(--azul); margin-bottom: 8px; }
+    .cookie-card p { font-size: 0.9rem; color: var(--texto-sec); margin-bottom: 18px; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 40px 0;
+      border-top: 3px solid var(--amarillo);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .footer-subtle-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      opacity: 0.72;
+      border: 1px solid rgba(252, 163, 17, 0.35);
+    }
+
+    .footer-company-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--blanco); }
+    .footer-info p { color: rgba(255, 255, 255, 0.8); font-size: 0.88rem; margin-top: 3px; }
+    .footer-info a.footer-mail { color: var(--blanco); text-decoration: none; }
+    .footer-info a.footer-mail:hover { color: var(--amarillo); text-decoration: underline; }
+    .footer-account-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--amarillo);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-account-link:hover { text-decoration: underline; }
+
+    /* ================= RESPONSIVE TABLETS Y MÓVILES ================= */
+    @media (max-width: 1120px) {
+      .nav-right .btn-top-secondary { display: none; }
+    }
+
+    @media (max-width: 1024px) {
+      .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .filter-grid button { grid-column: span 2; }
+    }
+
+    @media (max-width: 720px) {
+      .section { padding: 36px 0 60px; }
+      .page-banner { padding: 40px 0 54px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--blanco);
+        flex-direction: column;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--borde);
+        gap: 14px;
+        box-shadow: var(--sombra);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .nav-right .btn-gold { display: none; }
+      .filter-grid { grid-template-columns: 1fr; }
+      .filter-grid button { grid-column: span 1; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .catalog-search-box { width: 100%; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      .modal-hero-img { height: 240px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .brand-name { font-size: 1.08rem; }
+      .prop-actions { grid-template-columns: 1fr; }
+      .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="/img/logotipo.jpeg" alt="BUYANDRENT24" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-name">BUYANDRENT24</span>
+          <span class="brand-sub" data-i18n="brandSub">Panamá Real Estate</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" data-i18n="navHome" onclick="closeNav()">Inicio</a>
+        <a href="somos.html" data-i18n="navAbout" onclick="closeNav()">Conócenos</a>
+        <a href="catalog.html" class="active" data-i18n="navCatalog" onclick="closeNav()">Propiedades</a>
+        <a href="contact.html" data-i18n="navContact" onclick="closeNav()">Contacto</a>
+        <a href="myaccount.html" data-i18n="navAccount" onclick="closeNav()">Mi Cuenta</a>
+        <a href="blog.html" data-i18n="navBlog" onclick="closeNav()">Blog</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+        <a href="myaccount.html" class="btn btn-outline btn-sm btn-top-secondary" data-i18n="navAccount">Mi Cuenta</a>
+        <a href="blog.html" class="btn btn-outline btn-sm btn-top-secondary" data-i18n="navBlog">Blog</a>
+        <a href="contact.html" class="btn btn-gold btn-sm" data-i18n="ctaContact">Agendar Cita</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER ==================== -->
+  <section class="page-banner">
+    <div class="container">
+      <span data-i18n="bannerTag">BUYANDRENT24 · +15 Años en Panamá</span>
+      <h1 data-i18n="bannerTitle">Catálogo de Propiedades y Proyectos</h1>
+      <p data-i18n="bannerSub">Más de 15 años de experiencia en bienes raíces en Panamá. Filtra por categoría (apartamentos, casas, terrenos, fincas y proyectos), modalidad (venta, alquiler, alquiler y venta, vacacional o inversión), provincia o presupuesto.</p>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL DE CATEGORÍAS Y FILTROS ==================== -->
+  <div class="container">
+    <div class="filter-wrapper">
+      <!-- CHIPS RÁPIDOS DE CATEGORÍA -->
+      <div class="category-pills" id="category-pills" role="group" aria-label="Categorías">
+        <button type="button" class="cat-pill active" data-cat="ALL" onclick="selectCategoryPill('ALL')" data-i18n="catAll">Todas</button>
+        <button type="button" class="cat-pill" data-cat="APARTAMENTOS" onclick="selectCategoryPill('APARTAMENTOS')" data-i18n="catApts">Apartamentos</button>
+        <button type="button" class="cat-pill" data-cat="CASAS" onclick="selectCategoryPill('CASAS')" data-i18n="catHouses">Casas / Villas</button>
+        <button type="button" class="cat-pill" data-cat="TERRENOS" onclick="selectCategoryPill('TERRENOS')" data-i18n="catLand">Terrenos</button>
+        <button type="button" class="cat-pill" data-cat="FINCAS" onclick="selectCategoryPill('FINCAS')" data-i18n="catFarms">Fincas</button>
+        <button type="button" class="cat-pill" data-cat="PROYECTOS" onclick="selectCategoryPill('PROYECTOS')" data-i18n="catProjects">Proyectos</button>
+      </div>
+
+      <div class="filter-grid">
+        <div>
+          <label class="field-label" for="cat-category" data-i18n="filterCategory">Categoría</label>
+          <select id="cat-category" class="input-control">
+            <option value="ALL" data-i18n="catAll">Todas</option>
+            <option value="APARTAMENTOS" data-i18n="catApts">Apartamentos</option>
+            <option value="CASAS" data-i18n="catHouses">Casas / Villas</option>
+            <option value="TERRENOS" data-i18n="catLand">Terrenos</option>
+            <option value="FINCAS" data-i18n="catFarms">Fincas</option>
+            <option value="PROYECTOS" data-i18n="catProjects">Proyectos</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="cat-modality" data-i18n="filterModality">Modalidad</label>
+          <select id="cat-modality" class="input-control">
+            <option value="ALL" data-i18n="allModalities">Todas las modalidades</option>
+            <option value="VENTA" data-i18n="modSale">Venta</option>
+            <option value="ALQUILER" data-i18n="modRent">Alquiler</option>
+            <option value="ALQUILER_VENTA" data-i18n="modRentSale">Alquiler y Venta</option>
+            <option value="VACACIONAL" data-i18n="modVacation">Vacacional</option>
+            <option value="INVERSIÓN" data-i18n="modInvestment">Inversión</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="cat-province" data-i18n="filterProvince">Provincia</label>
+          <select id="cat-province" class="input-control">
+            <option value="ALL" data-i18n="allProvinces">Todas las provincias</option>
+            <option value="Panamá Oeste">Panamá Oeste</option>
+            <option value="Panamá">Panamá</option>
+            <option value="Coclé">Coclé</option>
+            <option value="Colón">Colón</option>
+            <option value="Chiriquí">Chiriquí</option>
+            <option value="Los Santos">Los Santos</option>
+            <option value="Herrera">Herrera</option>
+            <option value="Veraguas">Veraguas</option>
+            <option value="Bocas del Toro">Bocas del Toro</option>
+            <option value="Darién">Darién</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="cat-max-price">
+            <span data-i18n="filterMaxPrice">Precio máximo (USD $)</span>
+            <span id="cat-price-badge" class="price-pill tabular">Sin límite</span>
+          </label>
+          <div class="price-control-group">
+            <input type="range" id="cat-price-range" class="price-slider" min="0" max="1000000" step="500" value="1000000" />
+            <input type="number" id="cat-max-price" class="input-control tabular" min="0" step="100" placeholder="Ej. 250000" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-outline" onclick="resetCatalogFilters()" data-i18n="btnResetFilters">
+          Limpiar Filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GRID DE PROPIEDADES ==================== -->
+  <section class="section">
+    <div class="container">
+      <div class="catalog-topbar">
+        <div id="catalog-results-count" class="results-count tabular"></div>
+        <div class="catalog-search-box">
+          <input type="search" id="cat-keyword" class="input-control" placeholder="Buscar por palabra clave, zona..." />
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="catalog-grid">
+        <p style="color:var(--texto-sec); grid-column:1/-1; text-align:center; padding:40px 0;" data-i18n="loadingCatalog">
+          Cargando catálogo de propiedades...
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <div class="footer-brand-row">
+          <img src="/img/logotipo.jpeg" alt="" class="footer-subtle-logo" onerror="this.style.display='none'" />
+          <span class="footer-company-name">BUYANDRENT24</span>
+        </div>
+        <p><strong data-i18n="footerLocLbl">Ubicación:</strong> San Carlos , The Village Beach Residence , Panama Oeste</p>
+        <p><strong data-i18n="footerPhonesLbl">Nuestros números :</strong> +507 6595-5195 / +507 6420-6140</p>
+        <p><strong data-i18n="footerEmailLbl">Correo electrónico:</strong> <a href="mailto:info@buyandrent24.com" class="footer-mail">info@buyandrent24.com</a></p>
+        <a href="myaccount.html" class="footer-account-link" data-i18n="footerAccountLink">👤 Acceder o Registrarme en Mi Cuenta →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE ÚNICO DE WHATSAPP ==================== -->
+  <a id="wa-floating-btn" href="https://wa.me/50765955195" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2C8.27 2 2 8.27 2 16c0 2.77.81 5.35 2.2 7.52L2.8 29.2l5.86-1.54A13.93 13.93 0 0 0 16 30c7.73 0 14-6.27 14-14S23.73 2 16 2zm7.92 19.86c-.34.96-1.97 1.83-2.71 1.94-.7.11-1.58.16-2.55-.15-.59-.19-1.35-.44-2.32-.86-4.08-1.76-6.74-5.88-6.95-6.15-.21-.27-1.66-2.21-1.66-4.21 0-2 1.05-2.99 1.42-3.4.37-.41.81-.51 1.08-.51.27 0 .54 0 .78.01.25.01.59-.1.92.7.34.81 1.15 2.81 1.25 3.01.1.2.17.44.03.71-.14.27-.2.44-.41.68-.2.24-.43.53-.61.71-.2.2-.41.42-.18.82.24.4 1.06 1.75 2.28 2.83 1.57 1.4 2.89 1.83 3.3 2.03.41.2.65.17.89-.1.24-.27 1.02-1.19 1.29-1.6.27-.41.54-.34.91-.2.37.14 2.36 1.11 2.76 1.31.41.2.68.31.78.48.1.17.1 1-.24 1.96z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== MODAL DETALLE + SOLICITUD DE CITA / INFO ==================== -->
+  <div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <div class="modal-hero-img" onclick="openLightboxCurrentModal()">
+        <img id="modal-main-img" src="" alt="" />
+        <span class="expand-chip" data-i18n="clickExpandModal">🔍 Clic para expandir</span>
+        <button class="modal-close" type="button" onclick="event.stopPropagation(); closeModal()">✕</button>
+      </div>
+      <div id="modal-thumbs" class="thumb-strip"></div>
+      <div class="modal-body">
+        <div id="modal-loc" style="font-size:0.82rem; font-weight:700; color:var(--texto-sec); margin-bottom:4px;"></div>
+        <h2 id="modal-title" style="font-size:2rem; color:var(--azul); margin-bottom:8px;"></h2>
+        <div id="modal-price" class="tabular" style="font-size:1.6rem; font-weight:800; color:var(--azul); margin-bottom:14px;"></div>
+        <p id="modal-desc" style="font-size:0.94rem; color:var(--texto); white-space:pre-line; margin-bottom:16px;"></p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-gold" onclick="toggleRentalForm()" data-i18n="btnRequestInfo">📅 Solicitar Información / Cita</button>
+          <a id="modal-wa-link" href="#" target="_blank" rel="noopener" class="btn btn-wa" data-i18n="btnAskPropWa">💬 Consultar por WhatsApp</a>
+        </div>
+
+        <div class="rental-box" id="rental-request-box" style="display:none;">
+          <h3 style="font-size:1.45rem; color:var(--azul); margin-bottom:10px;" data-i18n="rentalFormTitle">Solicitar Información o Cita</h3>
+          <form id="rental-form">
+            <div class="form-group">
+              <label for="rent-name" data-i18n="rentNameLbl">Nombre completo *</label>
+              <input type="text" id="rent-name" class="input-control" required />
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="rent-phone" data-i18n="rentPhoneLbl">Teléfono / WhatsApp *</label>
+                <input type="tel" id="rent-phone" class="input-control" required />
+              </div>
+              <div class="form-group">
+                <label data-i18n="rentScheduleLbl">Fecha y hora de la cita *</label>
+                <div class="form-row-2">
+                  <input type="date" id="rent-date" class="input-control tabular" aria-label="Fecha de la cita" required />
+                  <input type="time" id="rent-time" class="input-control tabular" aria-label="Hora de la cita" required />
+                </div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="rent-notes" data-i18n="rentNotesLbl">Detalles adicionales</label>
+              <textarea id="rent-notes" class="input-control" rows="2"></textarea>
+            </div>
+            <button type="submit" id="rent-submit-btn" class="btn btn-primary btn-block" data-i18n="rentSubmitBtn">Enviar Solicitud</button>
+            <div id="rent-feedback" style="margin-top:8px; font-size:0.85rem; font-weight:700; text-align:center;"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VISOR EXPANDIDO (LIGHTBOX) ==================== -->
+  <div class="lightbox-backdrop" id="lightbox" onclick="if(event.target===this) closeLightbox()">
+    <button type="button" class="lightbox-close-top" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="Vista ampliada" />
+    <div class="lightbox-controls">
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepLightbox(-1)">←</button>
+      <span id="lightbox-counter" class="tabular">1 / 1</span>
+      <button type="button" class="btn btn-outline btn-sm" onclick="stepLightbox(1)">→</button>
+    </div>
+  </div>
+
+  <!-- ==================== AVISO DE COOKIES ==================== -->
+  <div class="cookie-overlay" id="cookie-overlay">
+    <div class="cookie-card">
+      <h3 data-i18n="cookieTitle">Aviso de Cookies</h3>
+      <p data-i18n="cookieDesc">
+        Utilizamos cookies técnicas y de analítica para mejorar tu experiencia de navegación y recordar tus preferencias en BUYANDRENT24. Debes aceptar las cookies para continuar usando el sitio.
+      </p>
+      <button type="button" class="btn btn-gold btn-block" onclick="acceptCookies()" data-i18n="cookieAcceptBtn">
+        Aceptar Cookies
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE SDK v13.5.0 ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      setDoc,
+      getDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7S33eOlF5BkH27bhtEn5rrQ93DnUmFbI",
+      authDomain: "buyandrent24-4f443.firebaseapp.com",
+      projectId: "buyandrent24-4f443",
+      storageBucket: "buyandrent24-4f443.firebasestorage.app",
+      messagingSenderId: "379375069269",
+      appId: "1:379375069269:web:a29748f130ea8942ef0cdc",
+      measurementId: "G-3YF8WQ5N8V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    const translations = {
+      es: {
+        seoTitle: "Catálogo de Propiedades | BUYANDRENT24 – Bienes Raíces en Panamá",
+        seoDesc: "Explora el catálogo completo de propiedades en Panamá de BUYANDRENT24 con más de 15 años de experiencia: playa, montaña, ciudad, terrenos, fincas y proyectos en venta o alquiler.",
+        brandSub: "Panamá Real Estate",
+        navHome: "Inicio",
+        navAbout: "Conócenos",
+        navCatalog: "Propiedades",
+        navContact: "Contacto",
+        navAccount: "Mi Cuenta",
+        navBlog: "Blog",
+        ctaContact: "Agendar Cita",
+        bannerTag: "BUYANDRENT24 · +15 Años en Panamá",
+        bannerTitle: "Catálogo de Propiedades y Proyectos",
+        bannerSub: "Más de 15 años de experiencia en bienes raíces en Panamá. Filtra por categoría (apartamentos, casas, terrenos, fincas y proyectos), modalidad (venta, alquiler, alquiler y venta, vacacional o inversión), provincia o presupuesto.",
+        catAll: "Todas",
+        catApts: "Apartamentos",
+        catHouses: "Casas / Villas",
+        catLand: "Terrenos",
+        catFarms: "Fincas",
+        catProjects: "Proyectos",
+        filterCategory: "Categoría",
+        filterModality: "Modalidad",
+        allModalities: "Todas las modalidades",
+        modSale: "Venta",
+        modRent: "Alquiler",
+        modRentSale: "Alquiler y Venta",
+        modVacation: "Vacacional",
+        modInvestment: "Inversión",
+        filterProvince: "Provincia",
+        allProvinces: "Todas las provincias",
+        filterMaxPrice: "Precio máximo (USD $)",
+        noLimit: "Sin límite",
+        btnResetFilters: "Limpiar Filtros",
+        loadingCatalog: "Cargando catálogo de propiedades...",
+        footerLocLbl: "Ubicación:",
+        footerPhonesLbl: "Nuestros números :",
+        footerEmailLbl: "Correo electrónico:",
+        footerAccountLink: "👤 Acceder o Registrarme en Mi Cuenta →",
+        clickExpandModal: "🔍 Clic para expandir",
+        btnRequestInfo: "📅 Solicitar Información / Cita",
+        btnAskPropWa: "💬 Consultar por WhatsApp",
+        rentalFormTitle: "Solicitar Información o Cita",
+        rentNameLbl: "Nombre completo *",
+        rentPhoneLbl: "Teléfono / WhatsApp *",
+        rentScheduleLbl: "Fecha y hora de la cita *",
+        rentNotesLbl: "Detalles adicionales",
+        rentSubmitBtn: "Enviar Solicitud",
+        cookieTitle: "Aviso de Cookies",
+        cookieDesc: "Utilizamos cookies técnicas y de analítica para mejorar tu experiencia de navegación y recordar tus preferencias en BUYANDRENT24. Debes aceptar las cookies para continuar usando el sitio.",
+        cookieAcceptBtn: "Aceptar Cookies"
+      },
+      en: {
+        seoTitle: "Property Catalog | BUYANDRENT24 – Real Estate in Panama",
+        seoDesc: "Explore BUYANDRENT24's full Panama catalog with over 15 years of experience: beach, mountain, city homes, land, farms, and development projects for sale or rent.",
+        brandSub: "Panama Real Estate",
+        navHome: "Home",
+        navAbout: "About Us",
+        navCatalog: "Properties",
+        navContact: "Contact",
+        navAccount: "My Account",
+        navBlog: "Blog",
+        ctaContact: "Book Appointment",
+        bannerTag: "BUYANDRENT24 · +15 Years in Panama",
+        bannerTitle: "Properties, Land, Farms & Projects",
+        bannerSub: "Over 15 years of experience in Panama real estate. Filter by category (apartments, houses, land, farms, and projects), listing type (sale, rent, rent & sale, vacation, or investment), province, or budget.",
+        catAll: "All",
+        catApts: "Apartments",
+        catHouses: "Houses / Villas",
+        catLand: "Land / Lots",
+        catFarms: "Farms",
+        catProjects: "Projects",
+        filterCategory: "Category",
+        filterModality: "Listing Type",
+        allModalities: "All listing types",
+        modSale: "Sale",
+        modRent: "Rent",
+        modRentSale: "Rent & Sale",
+        modVacation: "Vacation",
+        modInvestment: "Investment",
+        filterProvince: "Province",
+        allProvinces: "All provinces",
+        filterMaxPrice: "Max Price (USD $)",
+        noLimit: "No limit",
+        btnResetFilters: "Reset Filters",
+        loadingCatalog: "Loading property catalog...",
+        footerLocLbl: "Location:",
+        footerPhonesLbl: "Our numbers :",
+        footerEmailLbl: "Email:",
+        footerAccountLink: "👤 Sign In or Register in My Account →",
+        clickExpandModal: "🔍 Click to expand",
+        btnRequestInfo: "📅 Request Info / Appointment",
+        btnAskPropWa: "💬 Ask on WhatsApp",
+        rentalFormTitle: "Request Information or Appointment",
+        rentNameLbl: "Full Name *",
+        rentPhoneLbl: "Phone / WhatsApp *",
+        rentScheduleLbl: "Appointment date & time *",
+        rentNotesLbl: "Additional details",
+        rentSubmitBtn: "Submit Request",
+        cookieTitle: "Cookie Notice",
+        cookieDesc: "We use technical and analytics cookies to improve your browsing experience and remember your preferences on BUYANDRENT24. Please accept cookies to continue using the site.",
+        cookieAcceptBtn: "Accept Cookies"
+      }
+    };
+
+    const phraseMapEn = [
+      ["SE ALQUILA ESPECTACULAR APARTAMENTO FRENTE AL MAR", "SPECTACULAR OCEANFRONT APARTMENT FOR RENT"],
+      ["SE ALQUILA APARTAMENTO FRENTE AL MAR", "OCEANFRONT APARTMENT FOR RENT"],
+      ["SE ALQUILA Y VENDE", "FOR RENT & SALE"],
+      ["ALQUILER Y VENTA", "RENT & SALE"],
+      ["SE ALQUILA", "FOR RENT"],
+      ["SE VENDE", "FOR SALE"],
+      ["FINCA", "FARM"],
+      ["CARACTERÍSTICAS:", "FEATURES:"],
+      ["AMENIDADES:", "AMENITIES:"],
+      ["recámaras", "bedrooms"],
+      ["recámara", "bedroom"],
+      ["baños", "bathrooms"],
+      ["baño", "bathroom"],
+      ["Balcón con hermosa vista al mar", "Balcony with beautiful ocean view"],
+      ["Balcón con vista al mar", "Balcony with ocean view"],
+      ["Totalmente amoblado y equipado", "Fully furnished and equipped"],
+      ["Acceso al mar", "Beach / ocean access"],
+      ["espectaculares áreas sociales", "spectacular social areas"],
+      ["áreas sociales", "social areas"],
+      ["frente al mar", "oceanfront"],
+      ["vista al mar", "ocean view"],
+      ["Mensuales", "Monthly"],
+      ["Por noche", "Per night"],
+      ["Precio de Venta", "Sale Price"]
+    ];
+
+    let currentLang = localStorage.getItem("br24_lang") === "en" ? "en" : "es";
+    let allActiveProperties = [];
+    const activeCardSlide = {};
+    let waNumber = "50765955195";
+    let currentModalProperty = null;
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    const catSelectEl = document.getElementById("cat-category");
+    const modSelectEl = document.getElementById("cat-modality");
+    const provSelectEl = document.getElementById("cat-province");
+    const priceRangeEl = document.getElementById("cat-price-range");
+    const maxPriceInputEl = document.getElementById("cat-max-price");
+    const priceBadgeEl = document.getElementById("cat-price-badge");
+    const keywordInputEl = document.getElementById("cat-keyword");
+
+    function normalizePropertyCategory(p) {
+      const raw = `${p.category || ""} ${p.propertyType || ""} ${p.type || ""}`.toUpperCase();
+      const text = `${raw} ${p.titleEs || ""} ${p.titleEn || ""}`.toUpperCase();
+
+      if (raw.includes("FINCA") || raw.includes("GRANJA") || raw.includes("FARM") || text.includes("FINCA") || text.includes("GRANJA")) {
+        return "FINCAS";
+      }
+      if (raw.includes("TERRENO") || raw.includes("LOTE") || raw.includes("LAND") || text.includes("TERRENO") || text.includes("LOTE")) {
+        return "TERRENOS";
+      }
+      if (raw.includes("PROYECTO") || raw.includes("PROJECT") || text.includes("PROYECTO") || text.includes("PREVENTA")) {
+        return "PROYECTOS";
+      }
+      if (raw.includes("CASA") || raw.includes("VILLA") || raw.includes("HOUSE") || text.includes("CASA ") || text.includes("VILLA ")) {
+        return "CASAS";
+      }
+      return "APARTAMENTOS";
+    }
+
+    function getCategoryLabel(catCode) {
+      const dict = translations[currentLang];
+      if (catCode === "TERRENOS") return dict.catLand;
+      if (catCode === "FINCAS") return dict.catFarms;
+      if (catCode === "PROYECTOS") return dict.catProjects;
+      if (catCode === "CASAS") return dict.catHouses;
+      return dict.catApts;
+    }
+
+    function normalizeModalityCode(p) {
+      const hasSale = Number(p.salePrice || 0) > 0;
+      const hasRent = Number(p.rentPrice || 0) > 0;
+      if (hasSale && hasRent) return "ALQUILER_VENTA";
+
+      const raw = String(p.operation || p.objective || p.modality || "VENTA").toUpperCase().trim();
+      if (
+        raw.includes("ALQUILER_VENTA") ||
+        raw.includes("ALQUILER Y VENTA") ||
+        raw.includes("VENTA Y ALQUILER") ||
+        raw.includes("RENT AND SALE") ||
+        raw.includes("RENT & SALE") ||
+        (raw.includes("ALQUILER") && raw.includes("VENTA"))
+      ) {
+        return "ALQUILER_VENTA";
+      }
+      if (raw.includes("ALQUILER") || raw === "RENT") return "ALQUILER";
+      if (raw.includes("VACACIONAL") || raw === "VACATION") return "VACACIONAL";
+      if (raw.includes("INVERS") || raw === "INVESTMENT") return "INVERSIÓN";
+      return "VENTA";
+    }
+
+    function matchesModalityFilter(p, selectedMod) {
+      if (selectedMod === "ALL") return true;
+      const code = normalizeModalityCode(p);
+      if (selectedMod === "ALQUILER_VENTA") return code === "ALQUILER_VENTA";
+      if (selectedMod === "ALQUILER") return code === "ALQUILER" || code === "ALQUILER_VENTA";
+      if (selectedMod === "VENTA") return code === "VENTA" || code === "ALQUILER_VENTA";
+      return code === selectedMod;
+    }
+
+    function translateModality(p) {
+      const code = normalizeModalityCode(p);
+      const dict = translations[currentLang];
+      if (code === "ALQUILER_VENTA") return dict.modRentSale;
+      if (code === "ALQUILER") return dict.modRent;
+      if (code === "VACACIONAL") return dict.modVacation;
+      if (code === "INVERSIÓN") return dict.modInvestment;
+      return dict.modSale;
+    }
+
+    function autoTranslateToEnglish(text) {
+      let out = String(text || "");
+      for (const [esPhrase, enPhrase] of phraseMapEn) {
+        out = out.split(esPhrase).join(enPhrase);
+      }
+      return out;
+    }
+
+    function cleanText(str) {
+      return String(str || "").replace(/\*\*/g, "").trim();
+    }
+
+    function getLocalizedTitle(p) {
+      const raw = (currentLang === "en" && p.titleEn && p.titleEn.trim() !== p.titleEs?.trim())
+        ? p.titleEn
+        : (currentLang === "en" ? autoTranslateToEnglish(p.titleEs) : p.titleEs);
+      return cleanText(raw);
+    }
+
+    function getLocalizedDesc(p) {
+      const raw = (currentLang === "en" && p.descriptionEn && p.descriptionEn.trim() !== p.descriptionEs?.trim())
+        ? p.descriptionEn
+        : (currentLang === "en" ? autoTranslateToEnglish(p.descriptionEs) : p.descriptionEs);
+      return cleanText(raw);
+    }
+
+    function getLocalizedNote(note) {
+      if (!note) return "";
+      const c = cleanText(note);
+      return currentLang === "en" ? autoTranslateToEnglish(c) : c;
+    }
+
+    function getPropertyLocationText(p) {
+      return [cleanText(p.location || p.zone), cleanText(p.province)].filter(Boolean).join(" · ");
+    }
+
+    function getComparablePrice(p) {
+      const saleP = Number(p.salePrice || 0);
+      const rentP = Number(p.rentPrice || 0);
+      const mainP = Number(p.price || 0);
+      const selMod = modSelectEl.value;
+      if (selMod === "ALQUILER" && rentP > 0) return rentP;
+      if (selMod === "VENTA" && saleP > 0) return saleP;
+      return mainP || saleP || rentP || 0;
+    }
+
+    function formatPriceHtml(p) {
+      const isEn = currentLang === "en";
+      const saleP = Number(p.salePrice || 0);
+      const rentP = Number(p.rentPrice || 0);
+      const mainP = Number(p.price || 0);
+      const note = getLocalizedNote(p.priceNote);
+
+      if (saleP > 0 && rentP > 0) {
+        return `
+          $${saleP.toLocaleString("en-US")} <small>${isEn ? "Sale" : "Venta"}</small>
+          <span class="prop-dual-price tabular">${isEn ? "Rent" : "Alquiler"}: $${rentP.toLocaleString("en-US")}${note ? ` ${escapeHtml(note)}` : ""}</span>
+        `;
+      }
+
+      const displayVal = mainP || saleP || rentP || 0;
+      return `$${displayVal.toLocaleString("en-US")}${note ? ` <small>${escapeHtml(note)}</small>` : ""}`;
+    }
+
+    function formatModalPriceText(p) {
+      const isEn = currentLang === "en";
+      const saleP = Number(p.salePrice || 0);
+      const rentP = Number(p.rentPrice || 0);
+      const mainP = Number(p.price || 0);
+      const note = getLocalizedNote(p.priceNote);
+
+      if (saleP > 0 && rentP > 0) {
+        return `${isEn ? "Sale" : "Venta"}: $${saleP.toLocaleString("en-US")} · ${isEn ? "Rent" : "Alquiler"}: $${rentP.toLocaleString("en-US")} ${note}`.trim();
+      }
+      const displayVal = mainP || saleP || rentP || 0;
+      return `$${displayVal.toLocaleString("en-US")} ${note}`.trim();
+    }
+
+    // Construye el enlace de WhatsApp preservando emojis tal como aparecen en UTF-8
+    function buildPropertyWhatsAppHref(p) {
+      const isEn = currentLang === "en";
+      const title = getLocalizedTitle(p);
+      const catLabel = getCategoryLabel(normalizePropertyCategory(p));
+      const modLabel = translateModality(p);
+      const loc = getPropertyLocationText(p);
+      const priceText = formatModalPriceText(p);
+
+      const lines = isEn
+        ? [
+            `Hello BUYANDRENT24 👋, I would like information / an appointment for this property:`,
+            `🏠 *${title}*`,
+            `🔑 Code: ${p.id}`,
+            `🏷️ Category: ${catLabel} (${modLabel})`,
+            loc ? `📍 Location: ${loc}` : "",
+            priceText ? `💲 Price: ${priceText}` : ""
+          ]
+        : [
+            `Hola BUYANDRENT24 👋, deseo información / agendar una cita para esta propiedad:`,
+            `🏠 *${title}*`,
+            `🔑 Código: ${p.id}`,
+            `🏷️ Categoría: ${catLabel} (${modLabel})`,
+            loc ? `📍 Ubicación: ${loc}` : "",
+            priceText ? `💲 Precio: ${priceText}` : ""
+          ];
+
+      const text = lines.filter(Boolean).join("\n");
+      return `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+    }
+
+    function syncCategoryPills(val) {
+      catSelectEl.value = val;
+      document.querySelectorAll("#category-pills .cat-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === val);
+      });
+    }
+
+    window.selectCategoryPill = (val) => {
+      syncCategoryPills(val);
+      renderCatalog();
+    };
+
+    catSelectEl.addEventListener("change", () => {
+      syncCategoryPills(catSelectEl.value);
+      renderCatalog();
+    });
+
+    modSelectEl.addEventListener("change", renderCatalog);
+    provSelectEl.addEventListener("change", renderCatalog);
+    keywordInputEl.addEventListener("input", renderCatalog);
+
+    function updatePriceBadge() {
+      const val = Number(maxPriceInputEl.value);
+      if (!maxPriceInputEl.value || isNaN(val) || val <= 0) {
+        priceBadgeEl.textContent = translations[currentLang].noLimit;
+      } else {
+        priceBadgeEl.textContent = currentLang === "en"
+          ? `Up to $${val.toLocaleString("en-US")}`
+          : `Hasta $${val.toLocaleString("en-US")}`;
+      }
+    }
+
+    priceRangeEl.addEventListener("input", () => {
+      const v = Number(priceRangeEl.value);
+      const maxR = Number(priceRangeEl.max);
+      maxPriceInputEl.value = v >= maxR ? "" : v;
+      updatePriceBadge();
+      renderCatalog();
+    });
+
+    maxPriceInputEl.addEventListener("input", () => {
+      const v = Number(maxPriceInputEl.value);
+      const maxR = Number(priceRangeEl.max);
+      priceRangeEl.value = (!maxPriceInputEl.value || isNaN(v) || v <= 0) ? maxR : Math.min(v, maxR);
+      updatePriceBadge();
+      renderCatalog();
+    });
+
+    window.resetCatalogFilters = () => {
+      syncCategoryPills("ALL");
+      modSelectEl.value = "ALL";
+      provSelectEl.value = "ALL";
+      maxPriceInputEl.value = "";
+      priceRangeEl.value = priceRangeEl.max;
+      keywordInputEl.value = "";
+      updatePriceBadge();
+      renderCatalog();
+    };
+
+    function applyQueryParams() {
+      const params = new URLSearchParams(window.location.search);
+      const rawCat = params.get("category");
+      const mod = params.get("modality");
+      const prov = params.get("province");
+      const maxP = params.get("maxPrice");
+
+      if (rawCat) {
+        const upCat = rawCat.toUpperCase() === "GRANJAS" ? "FINCAS" : rawCat.toUpperCase();
+        if ([...catSelectEl.options].some(o => o.value === upCat)) {
+          syncCategoryPills(upCat);
+        }
+      }
+      if (mod && [...modSelectEl.options].some(o => o.value === mod)) {
+        modSelectEl.value = mod;
+      }
+      if (prov && [...provSelectEl.options].some(o => o.value === prov)) {
+        provSelectEl.value = prov;
+      }
+      if (maxP && !isNaN(Number(maxP)) && Number(maxP) > 0) {
+        maxPriceInputEl.value = Number(maxP);
+        priceRangeEl.value = Math.min(Number(maxP), Number(priceRangeEl.max));
+      }
+      updatePriceBadge();
+    }
+
+    window.setLanguage = (lang) => {
+      currentLang = lang === "en" ? "en" : "es";
+      localStorage.setItem("br24_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.getElementById("btn-lang-es").classList.toggle("active", currentLang === "es");
+      document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+
+      const dict = translations[currentLang];
+      document.title = dict.seoTitle;
+      document.getElementById("seo-desc").setAttribute("content", dict.seoDesc);
+      maxPriceInputEl.placeholder = currentLang === "en" ? "E.g. 250000" : "Ej. 250000";
+      keywordInputEl.placeholder = currentLang === "en" ? "Search keyword, area..." : "Buscar por palabra clave, zona...";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      if (currentModalProperty) {
+        document.getElementById("modal-wa-link").href = buildPropertyWhatsAppHref(currentModalProperty);
+      }
+
+      updatePriceBadge();
+      renderCatalog();
+    };
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      document.getElementById("nav-links").classList.toggle("open");
+    });
+    window.closeNav = () => document.getElementById("nav-links").classList.remove("open");
+
+    function initCookieGate() {
+      if (localStorage.getItem("br24_cookies_accepted") !== "true") {
+        document.getElementById("cookie-overlay").classList.add("show");
+      }
+    }
+
+    window.acceptCookies = async () => {
+      localStorage.setItem("br24_cookies_accepted", "true");
+      document.getElementById("cookie-overlay").classList.remove("show");
+      logEvent(analytics, "cookies_accepted", { lang: currentLang, page: "catalog.html" });
+
+      try {
+        let sid = sessionStorage.getItem("br24_sid");
+        if (!sid) {
+          sid = "BR24-" + Math.floor(100000 + Math.random() * 900000);
+          sessionStorage.setItem("br24_sid", sid);
+        }
+        const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+        await setDoc(doc(db, "visitor_sessions", sid), {
+          cookieId: sid,
+          lang: currentLang.toUpperCase(),
+          device: isMobile ? "Móvil" : "Escritorio",
+          lastSeen: serverTimestamp()
+        }, { merge: true });
+      } catch (_) {}
+    };
+
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "site_settings", "general"));
+        if (snap.exists() && snap.data().whatsapp1) {
+          const digits = snap.data().whatsapp1.replace(/\D/g, "");
+          if (digits) {
+            waNumber = digits;
+            document.getElementById("wa-floating-btn").href = `https://wa.me/${digits}`;
+            if (currentModalProperty) {
+              document.getElementById("modal-wa-link").href = buildPropertyWhatsAppHref(currentModalProperty);
+            }
+          }
+        }
+      } catch (_) {}
+    })();
+
+    onSnapshot(query(collection(db, "properties"), orderBy("createdAt", "desc")), (snap) => {
+      const all = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      allActiveProperties = all.filter(p => p.active !== false && p.status !== "Apagada");
+
+      const highestPrice = allActiveProperties.reduce((acc, p) => {
+        const pMax = Math.max(Number(p.price || 0), Number(p.salePrice || 0), Number(p.rentPrice || 0));
+        return Math.max(acc, pMax);
+      }, 0);
+
+      if (highestPrice > 0) {
+        const ceiling = Math.ceil(highestPrice / 1000) * 1000;
+        priceRangeEl.max = ceiling;
+        if (!maxPriceInputEl.value) priceRangeEl.value = ceiling;
+      }
+
+      renderCatalog();
+    });
+
+    function getPropertyImages(p) {
+      if (Array.isArray(p.previewImages) && p.previewImages.length) return p.previewImages;
+      if (Array.isArray(p.images) && p.images.length) return p.images;
+      if (p.coverImage) return [p.coverImage];
+      return ["/img/logotipo.jpeg"];
+    }
+
+    window.setCardSlide = (propId, imgIdx) => {
+      activeCardSlide[propId] = imgIdx;
+      renderCatalog();
+    };
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalog-grid");
+      const countEl = document.getElementById("catalog-results-count");
+      const isEn = currentLang === "en";
+
+      const selCat = catSelectEl.value;
+      const selMod = modSelectEl.value;
+      const selProv = provSelectEl.value;
+      const maxP = Number(maxPriceInputEl.value);
+      const hasMaxP = maxPriceInputEl.value.trim() !== "" && !isNaN(maxP) && maxP > 0;
+      const kw = keywordInputEl.value.trim().toLowerCase();
+
+      const filtered = allActiveProperties.filter(p => {
+        const pCat = normalizePropertyCategory(p);
+        if (selCat !== "ALL" && pCat !== selCat) return false;
+
+        if (!matchesModalityFilter(p, selMod)) return false;
+
+        if (selProv !== "ALL" && cleanText(p.province) !== selProv) return false;
+
+        if (hasMaxP && getComparablePrice(p) > maxP) return false;
+
+        if (kw) {
+          const hay = `${p.titleEs || ""} ${p.titleEn || ""} ${p.descriptionEs || ""} ${p.location || ""} ${p.zone || ""} ${p.province || ""}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+
+        return true;
+      });
+
+      countEl.textContent = isEn
+        ? `${filtered.length} ${filtered.length === 1 ? "property found" : "properties found"}`
+        : `${filtered.length} ${filtered.length === 1 ? "propiedad encontrada" : "propiedades encontradas"}`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1; text-align:center; padding:36px 0;">
+            <p style="color:var(--texto-sec); margin-bottom:14px;">
+              ${isEn ? "No properties match the selected filters." : "No se encontraron propiedades con los filtros seleccionados."}
+            </p>
+            <button type="button" class="btn btn-gold" onclick="resetCatalogFilters()">
+              ${isEn ? "Show All Properties" : "Mostrar Todas las Propiedades"}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const imgs = getPropertyImages(p);
+        const slideIdx = activeCardSlide[p.id] || 0;
+        const currentImg = imgs[slideIdx] || imgs[0];
+        const mod = translateModality(p);
+        const catLabel = getCategoryLabel(normalizePropertyCategory(p));
+        const loc = getPropertyLocationText(p);
+        const title = getLocalizedTitle(p);
+        const desc = getLocalizedDesc(p);
+
+        const thumbsHtml = imgs.length > 1 ? `
+          <div class="thumb-strip">
+            ${imgs.slice(0, 4).map((src, idx) => `
+              <button type="button" class="thumb-dot ${idx === slideIdx ? "active" : ""}" onclick="setCardSlide('${p.id}', ${idx})">
+                <img src="${src}" alt="Vista ${idx + 1}" loading="lazy" />
+              </button>
+            `).join("")}
+          </div>
+        ` : "";
+
+        return `
+          <article class="prop-card">
+            <div class="prop-gallery-top" onclick="openLightboxForProperty('${p.id}', ${slideIdx})">
+              <img src="${currentImg}" alt="${escapeHtml(title)}" loading="lazy" />
+              <span class="prop-modality-badge" title="${escapeHtml(mod)}">${escapeHtml(mod)}</span>
+              <span class="prop-cat-badge">${escapeHtml(catLabel)}</span>
+              <span class="expand-chip">🔍 ${isEn ? "Expand" : "Expandir"}</span>
+            </div>
+            ${thumbsHtml}
+            <div class="prop-content">
+              <div>
+                ${loc ? `<div class="prop-location">📍 ${escapeHtml(loc)}</div>` : ""}
+                <h3 class="prop-title">${escapeHtml(title)}</h3>
+                <p class="prop-desc">${escapeHtml(desc)}</p>
+              </div>
+              <div>
+                <div class="prop-price tabular">
+                  ${formatPriceHtml(p)}
+                </div>
+                <div class="prop-actions">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="openDetailModal('${p.id}')">
+                    ${isEn ? "Details" : "Ver Detalle"}
+                  </button>
+                  <button type="button" class="btn btn-gold btn-sm" onclick="openDetailModal('${p.id}', true)">
+                    ${isEn ? "Info / Appointment" : "Info / Cita"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.openDetailModal = (id, openRental = false) => {
+      const p = allActiveProperties.find(item => item.id === id);
+      if (!p) return;
+      currentModalProperty = p;
+
+      const imgs = Array.isArray(p.images) && p.images.length ? p.images : getPropertyImages(p);
+      const loc = getPropertyLocationText(p);
+      const title = getLocalizedTitle(p);
+      const desc = getLocalizedDesc(p);
+
+      document.getElementById("modal-main-img").src = imgs[0];
+      document.getElementById("modal-loc").textContent = loc ? `📍 ${loc}` : "";
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-price").textContent = formatModalPriceText(p);
+      document.getElementById("modal-desc").textContent = desc;
+      document.getElementById("modal-wa-link").href = buildPropertyWhatsAppHref(p);
+
+      const thumbs = document.getElementById("modal-thumbs");
+      if (imgs.length > 1) {
+        thumbs.style.display = "flex";
+        thumbs.innerHTML = imgs.map((src, i) => `
+          <button type="button" class="thumb-dot ${i === 0 ? "active" : ""}" onclick="switchModalImg('${src}', this)">
+            <img src="${src}" alt="Foto ${i + 1}" />
+          </button>
+        `).join("");
+      } else {
+        thumbs.style.display = "none";
+      }
+
+      document.getElementById("rent-feedback").textContent = "";
+      document.getElementById("rental-request-box").style.display = openRental ? "block" : "none";
+      document.getElementById("detail-modal").classList.add("open");
+    };
+
+    window.switchModalImg = (src, btnEl) => {
+      document.getElementById("modal-main-img").src = src;
+      document.querySelectorAll("#modal-thumbs .thumb-dot").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    };
+
+    window.closeModal = () => {
+      document.getElementById("detail-modal").classList.remove("open");
+    };
+
+    window.toggleRentalForm = () => {
+      const box = document.getElementById("rental-request-box");
+      box.style.display = (box.style.display === "none") ? "block" : "none";
+    };
+
+    document.getElementById("rental-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentModalProperty) return;
+
+      const isEn = currentLang === "en";
+      const btn = document.getElementById("rent-submit-btn");
+      const fb = document.getElementById("rent-feedback");
+      btn.disabled = true;
+      btn.textContent = isEn ? "Sending..." : "Enviando...";
+
+      const propTitle = cleanText(currentModalProperty.titleEs || currentModalProperty.titleEn || "Propiedad");
+      const catLabel = getCategoryLabel(normalizePropertyCategory(currentModalProperty));
+      const modLabel = translateModality(currentModalProperty);
+      const locText = getPropertyLocationText(currentModalProperty);
+      const priceText = formatModalPriceText(currentModalProperty);
+      const apptDate = document.getElementById("rent-date").value.trim();
+      const apptTime = document.getElementById("rent-time").value.trim();
+      const apptSchedule = `${apptDate} ${apptTime}`.trim();
+      const notes = document.getElementById("rent-notes").value.trim();
+
+      const fullMessage = [
+        `📅 Cita solicitada: ${apptSchedule}`,
+        `🏠 Propiedad: ${propTitle} (Código: ${currentModalProperty.id})`,
+        `🏷️ Categoría / Modalidad: ${catLabel} · ${modLabel}`,
+        locText ? `📍 Ubicación: ${locText}` : "",
+        priceText ? `💲 Precio: ${priceText}` : "",
+        notes ? `📝 Notas: ${notes}` : ""
+      ].filter(Boolean).join("\n");
+
+      try {
+        await addDoc(collection(db, "inquiries"), {
+          type: "CITA_PROPIEDAD",
+          name: document.getElementById("rent-name").value.trim(),
+          phone: document.getElementById("rent-phone").value.trim(),
+          email: "",
+          subject: `Solicitud de Cita: ${propTitle}`,
+          propertyId: currentModalProperty.id,
+          propertyTitle: propTitle,
+          propertyCategory: catLabel,
+          propertyModality: modLabel,
+          propertyLocation: locText,
+          propertyPriceText: priceText,
+          appointmentDate: apptDate,
+          appointmentTime: apptTime,
+          appointmentDateTime: apptSchedule,
+          message: fullMessage,
+          status: "Nueva",
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("rental-form").reset();
+        fb.style.color = "#15803d";
+        fb.textContent = isEn
+          ? "✅ Appointment request sent with property details to the admin inbox."
+          : "✅ Solicitud de cita enviada con los detalles de la propiedad a la bandeja de recibidos.";
+        logEvent(analytics, "catalog_appointment_submitted", { property_id: currentModalProperty.id });
+      } catch (_) {
+        fb.style.color = "#b91c1c";
+        fb.textContent = isEn ? "❌ Error sending request." : "❌ No se pudo enviar la solicitud.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = translations[currentLang].rentSubmitBtn;
+      }
+    });
+
+    window.openLightboxForProperty = (propId, startIdx = 0) => {
+      const p = allActiveProperties.find(item => item.id === propId);
+      if (!p) return;
+      lightboxImages = Array.isArray(p.images) && p.images.length ? p.images : getPropertyImages(p);
+      lightboxIndex = Math.min(Math.max(0, startIdx), lightboxImages.length - 1);
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    window.openLightboxCurrentModal = () => {
+      if (!currentModalProperty) return;
+      const currentSrc = document.getElementById("modal-main-img").src;
+      const imgs = Array.isArray(currentModalProperty.images) && currentModalProperty.images.length
+        ? currentModalProperty.images
+        : getPropertyImages(currentModalProperty);
+      const idx = imgs.indexOf(currentSrc);
+      lightboxImages = imgs;
+      lightboxIndex = idx >= 0 ? idx : 0;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    };
+
+    window.stepLightbox = (dir) => {
+      if (!lightboxImages.length) return;
+      lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+      renderLightbox();
+    };
+
+    window.closeLightbox = () => {
+      document.getElementById("lightbox").classList.remove("open");
+    };
+
+    function renderLightbox() {
+      document.getElementById("lightbox-img").src = lightboxImages[lightboxIndex] || "";
+      document.getElementById("lightbox-counter").textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    applyQueryParams();
+    initCookieGate();
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>

@@ -1,0 +1,3706 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUYANDRENT24 · Panel Administrativo Bento Finance</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Google Analytics G-3YF8WQ5N8V -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YF8WQ5N8V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YF8WQ5N8V');
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --navy: #14213D;
+      --navy-2: #1E3056;
+      --gold: #FCA311;
+      --gold-hover: #e59005;
+      --bg-canvas: #F3F5F9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+      --border: #E2E8F0;
+      --success: #10B981;
+      --danger: #EF4444;
+      --radius-bento: 22px;
+      --radius-card: 16px;
+      --radius-input: 12px;
+      --shadow-bento: 0 10px 28px -12px rgba(20, 33, 61, 0.08);
+      --shadow-float: 0 14px 28px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #090D16;
+      --bg-surface: #111827;
+      --bg-subtle: #182234;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #1E293B;
+      --shadow-bento: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+      --shadow-float: 0 16px 32px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* ================= LOGIN ================= */
+    #login-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(252, 163, 17, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(30, 48, 86, 0.22), transparent 50%),
+        var(--bg-canvas);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-bento);
+    }
+
+    .login-brand { text-align: center; margin-bottom: 24px; }
+    .login-brand img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 2px solid var(--gold);
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .login-brand h1 { font-size: 1.5rem; font-weight: 800; color: var(--navy); }
+    [data-theme="dark"] .login-brand h1 { color: #fff; }
+    .login-brand span { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    #admin-app { display: none; min-height: 100vh; flex-direction: column; }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      bottom: 14px;
+      width: 260px;
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.35);
+      transition: transform 0.22s ease;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 990;
+    }
+    .sidebar-backdrop.show { display: block; }
+
+    .sidebar-header {
+      padding: 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sidebar-header img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .sidebar-header h2 { font-size: 1rem; font-weight: 800; color: #fff; }
+    .sidebar-header small { font-size: 0.7rem; color: rgba(255, 255, 255, 0.72); display: block; }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .nav-item.active { background: var(--gold); color: #0F172A; font-weight: 700; }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .nav-item.active .nav-badge { background: #0F172A; color: var(--gold); }
+
+    .sidebar-footer { padding: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .user-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+    }
+    .user-pill strong { display: block; color: var(--gold); font-size: 0.8rem; }
+    .user-pill span { color: rgba(255, 255, 255, 0.72); word-break: break-all; }
+
+    /* ================= ÁREA PRINCIPAL ================= */
+    .main-content {
+      margin-left: 288px;
+      width: calc(100% - 288px);
+      padding: 16px 24px 24px;
+      flex: 1;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-bento);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-bento);
+      flex-wrap: wrap;
+    }
+    .topbar h1 { font-size: 1.3rem; font-weight: 800; }
+    .topbar p { font-size: 0.8rem; color: var(--text-muted); }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= BOTONES Y FORMULARIOS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #0F172A; }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-hover); }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-outline:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; border-radius: 10px; }
+    .btn-xs { padding: 5px 10px; font-size: 0.74rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 6px; }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-input);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .form-control:focus { outline: none; border-color: var(--gold); background: var(--bg-surface); }
+
+    .form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    .alert-box { padding: 12px 14px; border-radius: 12px; font-size: 0.84rem; margin-bottom: 14px; display: none; }
+    .alert-error { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); color: #ef4444; }
+
+    /* ================= SECCIONES & BENTO GRID ================= */
+    .admin-section { display: none; }
+    .admin-section.active { display: block; }
+
+    .bento-kpi-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-bottom: 18px; }
+
+    .bento-kpi {
+      grid-column: span 3;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-bento);
+      padding: 20px;
+      box-shadow: var(--shadow-bento);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+    }
+    .bento-kpi.accent-navy { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .bento-kpi.accent-navy .bento-kpi-label,
+    .bento-kpi.accent-navy .bento-kpi-sub { color: rgba(255, 255, 255, 0.75); }
+
+    .bento-kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .bento-kpi-label { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+
+    .kpi-pill { font-size: 0.7rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-main); }
+    .kpi-pill.gold { background: rgba(252, 163, 17, 0.18); color: #d97706; }
+
+    .bento-kpi-val { font-size: 1.8rem; font-weight: 800; line-height: 1.15; margin: 10px 0 6px; }
+    .bento-kpi-sub { font-size: 0.76rem; color: var(--text-muted); }
+
+    .bento-row { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 18px; }
+
+    .bento-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-bento);
+      padding: 22px;
+      box-shadow: var(--shadow-bento);
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-7 { grid-column: span 7; }
+    .col-6 { grid-column: span 6; }
+    .col-5 { grid-column: span 5; }
+    .col-4 { grid-column: span 4; }
+
+    .bento-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .bento-head h2 { font-size: 1.05rem; font-weight: 800; }
+    .bento-head small { color: var(--text-muted); font-size: 0.78rem; }
+
+    /* ================= MODALIDAD ================= */
+    .modality-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+    .mod-option {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .mod-option input { accent-color: var(--gold); }
+
+    /* ================= GALERÍA Y VISTA PREVIA ================= */
+    .upload-dropzone {
+      border: 2px dashed rgba(252, 163, 17, 0.65);
+      background: rgba(252, 163, 17, 0.06);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .url-bar { display: flex; gap: 8px; margin-bottom: 16px; }
+    .preview-slots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    .preview-slot-card {
+      border: 1.5px dashed var(--border);
+      background: var(--bg-subtle);
+      border-radius: 14px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .preview-slot-card.filled { border-style: solid; border-color: var(--gold); }
+    .preview-slot-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .preview-slot-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px; }
+    .gal-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+    .gal-card.selected { border-color: var(--gold); }
+    .gal-card img { width: 100%; height: 105px; object-fit: cover; display: block; }
+    .gal-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--gold);
+      color: #0F172A;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .gal-del {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .gal-actions { padding: 8px; display: flex; flex-direction: column; gap: 5px; background: var(--bg-surface); }
+    .gal-slot-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+
+    /* ================= BLOG POSTS EN DASHBOARD ================= */
+    .blog-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.45fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .blog-composer-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .blog-picked-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .blog-picked-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4 / 3;
+      background: var(--bg-surface);
+    }
+
+    .blog-picked-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-picked-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.92);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .blog-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .blog-post-admin-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .blog-post-admin-card.is-draft { opacity: 0.72; }
+
+    .blog-post-imgs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .blog-post-imgs img {
+      width: 82px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .blog-chip-cat {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(252, 163, 17, 0.18);
+      color: #b45309;
+    }
+
+    .blog-status-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .bsp-on { background: #dcfce7; color: #166534; }
+    .bsp-off { background: #fee2e2; color: #991b1b; }
+
+    /* ================= BANDEJA DE RECIBIDOS: CARTAS FLOTANTES + CALENDARIO ================= */
+    .floating-inbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .floating-appt-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .floating-appt-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px -10px rgba(15, 23, 42, 0.18);
+    }
+
+    .floating-appt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .floating-appt-meta {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--bg-subtle);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .floating-appt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .calendar-drawer {
+      display: none;
+      margin-bottom: 18px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-float);
+    }
+    .calendar-drawer.open { display: block; }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .calendar-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-day-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 58px;
+      padding: 6px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: var(--text-main);
+      font-size: 0.78rem;
+    }
+    .cal-day-btn.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+    .cal-day-btn.selected {
+      border-color: var(--gold);
+      background: rgba(252, 163, 17, 0.14);
+    }
+    .cal-day-num { font-weight: 800; }
+    .cal-day-dot {
+      font-size: 0.66rem;
+      font-weight: 800;
+      background: var(--navy);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 999px;
+      align-self: flex-start;
+    }
+    [data-theme="dark"] .cal-day-dot { background: var(--gold); color: #0F172A; }
+
+    .calendar-day-events {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ================= VENTANA FLOTANTE (MODAL DETALLES) ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ================= PROPUESTAS ================= */
+    .proposal-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .proposal-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: var(--shadow-float);
+    }
+
+    .proposal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .proposal-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 14px;
+      font-size: 0.82rem;
+      margin: 10px 0;
+      padding: 12px;
+      background: var(--bg-surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .proposal-imgs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .proposal-imgs img {
+      width: 76px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    /* ================= CATÁLOGO ACTIVO ================= */
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .prop-card {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-float);
+    }
+    .prop-card.is-off { opacity: 0.72; }
+    .prop-cover { position: relative; height: 175px; background: #cbd5e1; }
+    .prop-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .prop-tag-state {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .tag-on { background: #dcfce7; color: #166534; }
+    .tag-off { background: #fee2e2; color: #991b1b; }
+    .tag-vendida { background: #dbeafe; color: #1e40af; }
+    .tag-alquilada { background: #fef3c7; color: #92400e; }
+    .tag-tramite { background: #ede9fe; color: #5b21b6; }
+    .prop-tag-feat {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--gold);
+      color: #0f172a;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+    .prop-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .prop-status-row { margin-top: 10px; }
+    .prop-status-row label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .prop-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= TABLAS ================= */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+
+    /* ================= FOOTER ================= */
+    .dash-footer {
+      margin-left: 288px;
+      width: calc(100% - 288px);
+      background: var(--navy);
+      color: #ffffff;
+      padding: 22px 24px;
+      border-top: 3px solid var(--gold);
+      font-size: 0.84rem;
+    }
+    .dash-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .dash-footer a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .dash-footer a:hover { text-decoration: underline; }
+
+    .signature {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .signature .sig-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.75rem;
+      line-height: 1;
+      color: var(--gold);
+    }
+    .signature small { font-size: 0.74rem; color: rgba(255, 255, 255, 0.7); }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+      font-size: 0.86rem;
+      font-weight: 700;
+      z-index: 9999;
+      display: none;
+    }
+
+    /* ================= RESPONSIVE MÓVIL, TABLET Y ORDENADOR ================= */
+    @media (max-width: 1140px) {
+      .bento-kpi { grid-column: span 6; }
+      .col-7, .col-5, .col-8, .col-4, .col-6 { grid-column: span 12; }
+      .blog-layout-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar {
+        top: 0;
+        left: 0;
+        bottom: 0;
+        border-radius: 0 24px 24px 0;
+        transform: translateX(-105%);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .main-content, .dash-footer {
+        margin-left: 0;
+        width: 100%;
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    @media (max-width: 600px) {
+      .bento-kpi { grid-column: span 12; }
+      .form-grid-2, .form-grid-3, .proposal-meta-grid, .preview-slots-grid { grid-template-columns: 1fr; }
+      .floating-inbox-grid, .blog-posts-grid { grid-template-columns: 1fr; }
+      .url-bar { flex-direction: column; }
+      .topbar { padding: 14px 16px; }
+      .bento-box { padding: 16px; }
+      .btn { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOGIN ==================== -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="/img/logotipo.jpeg" alt="BUYANDRENT24" onerror="this.style.display='none'" />
+        <h1>BUYANDRENT24</h1>
+        <span>PORTAL ADMINISTRATIVO</span>
+      </div>
+
+      <div id="login-error" class="alert-box alert-error"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Correo electrónico</label>
+          <input type="email" id="login-email" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Contraseña</label>
+          <input type="password" id="login-password" class="form-control" required />
+        </div>
+        <button type="submit" id="login-btn" class="btn btn-gold btn-block">Ingresar al Panel</button>
+      </form>
+
+      <div style="margin-top: 18px; text-align: center;">
+        <a href="index.html" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 700; text-decoration: none;">
+          ← Volver al sitio público
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD BENTO FINANCE ==================== -->
+  <div id="admin-app">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img src="/img/logotipo.jpeg" alt="BUYANDRENT24" onerror="this.style.display='none'" />
+        <div>
+          <h2>BUYANDRENT24</h2>
+          <small>+15 Años · Todo Panamá</small>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="sec-resumen"><span>📊 Resumen Financiero</span></button>
+        <button class="nav-item" data-section="sec-cargar"><span>➕ Publicar Propiedad</span></button>
+        <button class="nav-item" data-section="sec-propiedades">
+          <span>🏢 Catálogo Activo</span>
+          <span class="nav-badge tabular" id="badge-props">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-bandeja">
+          <span>📅 Bandeja de Recibidos</span>
+          <span class="nav-badge tabular" id="badge-inquiries">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-clientes">
+          <span>🗂️ Historial de cliente</span>
+          <span class="nav-badge tabular" id="badge-clients">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-propuestas">
+          <span>📝 Todas las propuestas</span>
+          <span class="nav-badge tabular" id="badge-proposals">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-blog">
+          <span>📰 Blog</span>
+          <span class="nav-badge tabular" id="badge-blog">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-usuarios">
+          <span>👥 Usuarios</span>
+          <span class="nav-badge tabular" id="badge-users">0</span>
+        </button>
+        <button class="nav-item" data-section="sec-avanzadas"><span>⚙️ Configuración</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <strong id="admin-role-label">Administrador</strong>
+          <span id="admin-email-label">...</span>
+        </div>
+        <button id="logout-btn" class="btn btn-gold btn-block btn-sm">Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="mobile-menu-btn" id="mobile-menu-toggle">☰</button>
+          <div>
+            <h1 id="page-title">Resumen Financiero</h1>
+            <p>+15 años de experiencia en bienes raíces en todo Panamá</p>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-outline btn-sm" id="sound-test-btn" onclick="playAppleChime()" title="Probar sonido de alerta">🔔 Sonido</button>
+          <button type="button" class="btn btn-outline btn-sm" id="theme-toggle-btn" onclick="toggleTheme()">🌙 Modo Oscuro</button>
+          <a href="index.html" target="_blank" class="btn btn-outline btn-sm">Ver Web ↗</a>
+          <button type="button" class="btn btn-gold btn-sm" onclick="switchSection('sec-cargar'); resetPropertyForm();">+ Nueva Publicación</button>
+        </div>
+      </header>
+
+      <!-- ==================== 1. RESUMEN FINANCIERO ==================== -->
+      <section id="sec-resumen" class="admin-section active">
+        <div class="bento-kpi-grid">
+          <div class="bento-kpi accent-navy">
+            <div class="bento-kpi-top">
+              <span class="bento-kpi-label">Valor Cartera Activa</span>
+              <span class="kpi-pill gold">USD</span>
+            </div>
+            <div class="bento-kpi-val tabular" id="kpi-portfolio-val">$0</div>
+            <div class="bento-kpi-sub">Suma de propiedades disponibles</div>
+          </div>
+
+          <div class="bento-kpi">
+            <div class="bento-kpi-top">
+              <span class="bento-kpi-label">Propiedades Activas</span>
+              <span class="kpi-pill">EN LÍNEA</span>
+            </div>
+            <div class="bento-kpi-val tabular" id="kpi-disponibles">0</div>
+            <div class="bento-kpi-sub">Disponibles en el catálogo</div>
+          </div>
+
+          <div class="bento-kpi">
+            <div class="bento-kpi-top">
+              <span class="bento-kpi-label">Citas Pendientes</span>
+              <span class="kpi-pill gold">CITAS</span>
+            </div>
+            <div class="bento-kpi-val tabular" id="kpi-pending-appointments">0</div>
+            <div class="bento-kpi-sub" id="kpi-appointments-sub">0 agendadas · 0 pendientes</div>
+          </div>
+
+          <div class="bento-kpi">
+            <div class="bento-kpi-top">
+              <span class="bento-kpi-label">Vendidas / Alquiladas</span>
+              <span class="kpi-pill">CIERRES</span>
+            </div>
+            <div class="bento-kpi-val tabular" id="kpi-closed">0</div>
+            <div class="bento-kpi-sub" id="kpi-closed-detail">0 vendidas · 0 alquiladas · 0 en trámite</div>
+          </div>
+        </div>
+
+        <div class="bento-row">
+          <div class="bento-box col-5">
+            <div class="bento-head">
+              <div>
+                <h2>Preview de Agenda y Citas Pendientes</h2>
+                <small>Próximas citas y confirmaciones pendientes</small>
+              </div>
+              <button type="button" class="btn btn-gold btn-xs" onclick="switchSection('sec-bandeja')">Ver Bandeja →</button>
+            </div>
+            <div id="financial-agenda-preview" style="display:flex; flex-direction:column; gap:10px;">
+              <p style="color:var(--text-muted); font-size:0.85rem;">Sin citas pendientes por el momento.</p>
+            </div>
+          </div>
+
+          <div class="bento-box col-7">
+            <div class="bento-head">
+              <h2>Balance de Portafolio y Cierres</h2>
+              <small>Distribución en tiempo real · Visitantes: <span class="tabular" id="kpi-visitors">0</span></small>
+            </div>
+            <div style="height: 250px;"><canvas id="marketChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="bento-row">
+          <div class="bento-box col-4" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="bento-head">
+                <h2>Analítica y Tráfico</h2>
+                <small>G-3YF8WQ5N8V</small>
+              </div>
+              <div style="background:var(--bg-subtle); padding:14px; border-radius:14px; border:1px solid var(--border); margin-bottom:12px;">
+                <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">PÁGINAS VISTAS</div>
+                <div class="tabular" style="font-size:1.6rem; font-weight:800;" id="kpi-pageviews">0</div>
+              </div>
+              <div style="background:var(--bg-subtle); padding:14px; border-radius:14px; border:1px solid var(--border);">
+                <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">DESTACADAS EN PORTADA</div>
+                <div class="tabular" style="font-size:1.6rem; font-weight:800; color:var(--gold);" id="kpi-destacadas">0</div>
+              </div>
+            </div>
+            <div style="display:flex; gap:8px; margin-top:14px;">
+              <a href="https://analytics.google.com/" target="_blank" class="btn btn-primary btn-sm" style="flex:1;">Google Analytics ↗</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="seedSampleAnalytics()">+ Visita</button>
+            </div>
+          </div>
+
+          <div class="bento-box col-8">
+            <div class="bento-head">
+              <h2>Actividad Reciente de Visitantes</h2>
+              <small>Últimas sesiones registradas</small>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sesión</th>
+                    <th>Idioma / Equipo</th>
+                    <th>Rutas Visitadas</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="cookie-journey-tbody">
+                  <tr><td colspan="4" style="text-align:center;">Sin sesiones registradas.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. PUBLICAR PROPIEDAD ==================== -->
+      <section id="sec-cargar" class="admin-section">
+        <form id="property-form">
+          <input type="hidden" id="prop-id" />
+
+          <div class="bento-row">
+            <div class="bento-box col-6">
+              <div class="bento-head">
+                <h2 id="form-mode-title">Datos de la Publicación</h2>
+                <button type="button" class="btn btn-outline btn-xs" onclick="resetPropertyForm()">Limpiar</button>
+              </div>
+
+              <div class="form-group">
+                <label for="prop-title">Título *</label>
+                <input type="text" id="prop-title" class="form-control" required />
+              </div>
+
+              <div class="form-group">
+                <label>Modalidad *</label>
+                <div class="modality-grid">
+                  <label class="mod-option">
+                    <input type="radio" name="prop-modality" value="VENTA" checked onchange="toggleDualPriceFields()" />
+                    <span>💰 Venta</span>
+                  </label>
+                  <label class="mod-option">
+                    <input type="radio" name="prop-modality" value="ALQUILER" onchange="toggleDualPriceFields()" />
+                    <span>🔑 Alquiler</span>
+                  </label>
+                  <label class="mod-option">
+                    <input type="radio" name="prop-modality" value="VENTA Y ALQUILER" onchange="toggleDualPriceFields()" />
+                    <span>🔄 Venta y Alquiler</span>
+                  </label>
+                  <label class="mod-option">
+                    <input type="radio" name="prop-modality" value="VACACIONAL" onchange="toggleDualPriceFields()" />
+                    <span>🌴 Vacacional</span>
+                  </label>
+                  <label class="mod-option">
+                    <input type="radio" name="prop-modality" value="INVERSIÓN" onchange="toggleDualPriceFields()" />
+                    <span>📈 Inversión</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-grid-2 form-group">
+                <div id="single-price-wrap">
+                  <label for="prop-price" id="lbl-single-price">Precio (USD $) *</label>
+                  <input type="number" id="prop-price" class="form-control tabular" min="0" step="any" />
+                </div>
+                <div id="dual-sale-price-wrap" style="display:none;">
+                  <label for="prop-sale-price">Precio de Venta (USD $) *</label>
+                  <input type="number" id="prop-sale-price" class="form-control tabular" min="0" step="any" placeholder="Ej. 250000" />
+                </div>
+                <div id="dual-rent-price-wrap" style="display:none;">
+                  <label for="prop-rent-price">Precio de Alquiler Mensual (USD $) *</label>
+                  <input type="number" id="prop-rent-price" class="form-control tabular" min="0" step="any" placeholder="Ej. 1500" />
+                </div>
+                <div>
+                  <label for="prop-category">Categoría *</label>
+                  <select id="prop-category" class="form-control" required>
+                    <option value="APARTAMENTOS">Apartamentos</option>
+                    <option value="CASAS">Casas / Villas</option>
+                    <option value="TERRENOS">Terrenos</option>
+                    <option value="FINCAS">Fincas</option>
+                    <option value="PROYECTOS">Proyectos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-3 form-group">
+                <div>
+                  <label for="prop-bedrooms"># Recámaras</label>
+                  <input type="number" id="prop-bedrooms" class="form-control tabular" min="0" step="1" placeholder="Ej. 3" />
+                </div>
+                <div>
+                  <label for="prop-bathrooms"># Baños</label>
+                  <input type="number" id="prop-bathrooms" class="form-control tabular" min="0" step="0.5" placeholder="Ej. 2.5" />
+                </div>
+                <div>
+                  <label for="prop-sqm">Metros cuadrados (m²)</label>
+                  <input type="number" id="prop-sqm" class="form-control tabular" min="0" step="any" placeholder="Ej. 180" />
+                </div>
+              </div>
+
+              <div class="form-grid-2 form-group">
+                <div>
+                  <label for="prop-province">Provincia *</label>
+                  <select id="prop-province" class="form-control" required>
+                    <option value="Panamá Oeste">Panamá Oeste</option>
+                    <option value="Panamá">Panamá</option>
+                    <option value="Coclé">Coclé</option>
+                    <option value="Colón">Colón</option>
+                    <option value="Chiriquí">Chiriquí</option>
+                    <option value="Los Santos">Los Santos</option>
+                    <option value="Herrera">Herrera</option>
+                    <option value="Veraguas">Veraguas</option>
+                    <option value="Bocas del Toro">Bocas del Toro</option>
+                    <option value="Darién">Darién</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="prop-location">Ubicación / Sector *</label>
+                  <input type="text" id="prop-location" class="form-control" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prop-maps-url">Ubicación de Maps (Enlace o coordenadas)</label>
+                <input type="text" id="prop-maps-url" class="form-control" placeholder="https://maps.google.com/?q=..." />
+              </div>
+
+              <div class="form-group" style="margin-bottom:0;">
+                <label for="prop-desc">Descripción *</label>
+                <textarea id="prop-desc" class="form-control" rows="4" required></textarea>
+              </div>
+            </div>
+
+            <div class="bento-box col-6">
+              <div class="bento-head">
+                <h2>Galería y Fotos de Vista Previa</h2>
+                <small id="gallery-counter-badge">0 fotos en galería</small>
+              </div>
+
+              <label class="upload-dropzone" for="img-file-input">
+                <div style="font-size:1.6rem; margin-bottom:4px;">📸</div>
+                <strong style="font-size:0.95rem;">Toca aquí para seleccionar fotos desde tu dispositivo</strong>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">
+                  Compresión automática inteligente para cumplir con la base de datos
+                </div>
+                <input type="file" id="img-file-input" accept="image/jpeg,image/png,image/webp,image/*" multiple style="display:none;" />
+              </label>
+
+              <div class="url-bar">
+                <input type="text" id="img-url-input" class="form-control" placeholder="O pega enlace directo de imagen (https://... o /img/...)" />
+                <button type="button" class="btn btn-outline" onclick="addImageUrl()">+ Agregar</button>
+              </div>
+
+              <div style="margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:800; color:var(--gold); text-transform:uppercase; letter-spacing:0.04em;">
+                  ★ Fotos de Vista Previa (Selección Manual)
+                </label>
+                <small style="color:var(--text-muted); font-size:0.76rem;">Elige #1, #2 y #3 desde la galería abajo</small>
+              </div>
+              <div class="preview-slots-grid" id="preview-slots-box"></div>
+
+              <label style="display:block; font-size:0.82rem; font-weight:800; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.04em;">
+                Galería Completa
+              </label>
+              <div id="gallery-grid" class="gallery-grid"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:12px;">
+            <button type="submit" id="publish-prop-btn" class="btn btn-gold" style="padding: 14px 28px; font-size: 0.96rem;">
+              💾 Guardar y Publicar
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== 3. CATÁLOGO ACTIVO ==================== -->
+      <section id="sec-propiedades" class="admin-section">
+        <div class="bento-box">
+          <div class="bento-head">
+            <div>
+              <h2>Catálogo Activo</h2>
+              <small>Enciende, apaga, marca estado (alquilada, vendida, en trámite), destaca o edita</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="filter-prop-search" class="form-control" style="width:200px;" placeholder="Buscar por título o ubicación..." oninput="renderPropertiesGrid()" />
+              <select id="filter-prop-category" class="form-control" style="width:155px;" onchange="renderPropertiesGrid()">
+                <option value="ALL">Todas categorías</option>
+                <option value="APARTAMENTOS">Apartamentos</option>
+                <option value="CASAS">Casas / Villas</option>
+                <option value="TERRENOS">Terrenos</option>
+                <option value="FINCAS">Fincas</option>
+                <option value="PROYECTOS">Proyectos</option>
+              </select>
+              <select id="filter-prop-state" class="form-control" style="width:165px;" onchange="renderPropertiesGrid()">
+                <option value="ALL">Todos los estados</option>
+                <option value="ON">Encendidas</option>
+                <option value="OFF">Apagadas</option>
+                <option value="FEATURED">Destacadas ★</option>
+                <option value="Alquilada">Alquilada</option>
+                <option value="Vendida">Vendida</option>
+                <option value="En trámite">En trámite</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="catalog-manage-grid" class="catalog-grid"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. BANDEJA DE RECIBIDOS ==================== -->
+      <section id="sec-bandeja" class="admin-section">
+        <div class="bento-box">
+          <div class="bento-head">
+            <div>
+              <h2>Bandeja de Recibidos · Citas</h2>
+              <small>Cartas flotantes de citas recibidas (las propuestas van directo a Todas las propuestas)</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="btn btn-gold btn-sm" id="toggle-calendar-btn" onclick="toggleCalendarDrawer()">
+                📅 Calendario de Citas
+              </button>
+              <select id="filter-appt-status" class="form-control" style="width:165px;" onchange="renderAppointmentsFloatingCards()">
+                <option value="ALL">Todas las citas</option>
+                <option value="Pendiente">Pendiente</option>
+                <option value="Aceptada">Aceptada</option>
+                <option value="Agendada">Agendada</option>
+                <option value="Completada">Completada</option>
+                <option value="Cancelada">Cancelada</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="calendar-drawer" class="calendar-drawer">
+            <div class="calendar-header">
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button type="button" class="btn btn-outline btn-xs" onclick="changeCalendarMonth(-1)">◀</button>
+                <strong id="calendar-month-label" style="font-size:0.98rem;">Mes Año</strong>
+                <button type="button" class="btn btn-outline btn-xs" onclick="changeCalendarMonth(1)">▶</button>
+              </div>
+              <span style="font-size:0.78rem; color:var(--text-muted);" id="calendar-selected-label">Selecciona un día para ver citas</span>
+            </div>
+
+            <div class="calendar-weekdays">
+              <div>Lun</div><div>Mar</div><div>Mié</div><div>Jue</div><div>Vie</div><div>Sáb</div><div>Dom</div>
+            </div>
+            <div id="calendar-days-grid" class="calendar-days-grid"></div>
+            <div id="calendar-day-events" class="calendar-day-events"></div>
+          </div>
+
+          <div id="appointments-floating-grid" class="floating-inbox-grid">
+            <p style="text-align:center; color:var(--text-muted); grid-column:1/-1; padding:24px;">Sin citas registradas aún.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. HISTORIAL DE CLIENTE ==================== -->
+      <section id="sec-clientes" class="admin-section">
+        <div class="bento-box">
+          <div class="bento-head">
+            <div>
+              <h2>Historial de cliente</h2>
+              <small>Todos los clientes registrados y recibidos para seguimiento y marketing</small>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="text" id="filter-client-search" class="form-control" style="width:240px;" placeholder="Buscar nombre, correo o WhatsApp..." oninput="renderClientHistory()" />
+              <button type="button" class="btn btn-primary btn-sm" onclick="exportClientsCsv()">📥 Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Correo electrónico</th>
+                  <th>WhatsApp</th>
+                  <th>Interés / Notas</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="clients-history-tbody">
+                <tr><td colspan="6" style="text-align:center; color:var(--text-muted);">Sin clientes registrados aún.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. TODAS LAS PROPUESTAS ==================== -->
+      <section id="sec-propuestas" class="admin-section">
+        <div class="bento-box">
+          <div class="bento-head">
+            <div>
+              <h2>Todas las propuestas</h2>
+              <small>Propuestas de venta o alquiler enviadas desde contact.html, myaccount.html o el panel</small>
+            </div>
+            <select id="filter-proposal-status" class="form-control" style="width:170px;" onchange="renderSaleProposals()">
+              <option value="ALL">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="Nueva">Nueva</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Aprobada">Aprobada</option>
+              <option value="Rechazada">Rechazada</option>
+            </select>
+          </div>
+
+          <div id="proposals-list" class="proposal-list">
+            <p style="text-align:center; color:var(--text-muted); padding:24px;">Sin propuestas registradas aún.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. BLOG (PUBLICAR, EDITAR, OCULTAR Y ELIMINAR) ==================== -->
+      <section id="sec-blog" class="admin-section">
+        <div class="bento-box">
+          <div class="bento-head">
+            <div>
+              <h2>Blog de Experiencias</h2>
+              <small>Publica, edita, oculta o elimina entradas del blog en tiempo real</small>
+            </div>
+            <a href="blog.html" target="_blank" class="btn btn-outline btn-sm">Ver blog.html ↗</a>
+          </div>
+
+          <div class="blog-layout-grid">
+            <!-- FORMULARIO PARA PUBLICAR / EDITAR EN EL BLOG DESDE EL DASHBOARD -->
+            <div class="blog-composer-card">
+              <h3 id="dash-blog-form-title" style="font-size:1rem; font-weight:800; margin-bottom:4px;">Publicar en el Blog</h3>
+              <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">
+                Completa título, categoría, descripción e imágenes para publicar en tiempo real.
+              </p>
+
+              <form id="dash-blog-form">
+                <div class="form-group">
+                  <label for="dash-blog-title">Título *</label>
+                  <input type="text" id="dash-blog-title" class="form-control" required placeholder="Ej. Novedades en Coronado, Panamá Oeste" />
+                </div>
+
+                <div class="form-group">
+                  <label for="dash-blog-author">Autor / Firma *</label>
+                  <input type="text" id="dash-blog-author" class="form-control" required placeholder="Ej. Equipo BUYANDRENT24" />
+                </div>
+
+                <div class="form-group">
+                  <label for="dash-blog-desc">Descripción / Comentario *</label>
+                  <textarea id="dash-blog-desc" class="form-control" rows="4" required placeholder="Escribe aquí la publicación o experiencia..."></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label>Imágenes</label>
+                  <label class="upload-dropzone" style="padding:12px; margin-bottom:8px;" for="dash-blog-img-file">
+                    <strong style="font-size:0.84rem;">📸 Seleccionar imágenes</strong>
+                    <div style="font-size:0.72rem; color:var(--text-muted);">Compresión automática para Firestore</div>
+                    <input type="file" id="dash-blog-img-file" accept="image/jpeg,image/png,image/webp,image/*" multiple style="display:none;" />
+                  </label>
+
+                  <div class="url-bar" style="margin-bottom:8px;">
+                    <input type="text" id="dash-blog-img-url" class="form-control" placeholder="O enlace de imagen (https://... o /img/...)" />
+                    <button type="button" class="btn btn-outline btn-sm" onclick="addDashBlogImageUrl()">+ Agregar</button>
+                  </div>
+
+                  <div id="dash-blog-picked-imgs" class="blog-picked-grid"></div>
+                </div>
+
+                <button type="submit" id="dash-blog-submit-btn" class="btn btn-gold btn-block">📰 Publicar Entrada</button>
+                <button type="button" id="dash-blog-cancel-btn" class="btn btn-outline btn-block btn-sm" style="display:none; margin-top:8px;" onclick="cancelBlogEdit()">✕ Cancelar edición</button>
+              </form>
+            </div>
+
+            <!-- LISTADO DE PUBLICACIONES (EDITAR / OCULTAR / ELIMINAR) -->
+            <div id="blog-posts-admin-list" class="blog-posts-grid">
+              <p style="text-align:center; color:var(--text-muted); grid-column:1/-1; padding:24px;">Sin publicaciones en el blog aún.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. USUARIOS ==================== -->
+      <section id="sec-usuarios" class="admin-section">
+        <div class="bento-row">
+          <div class="bento-box col-5">
+            <div class="bento-head">
+              <h2>Nuevo Usuario del Panel</h2>
+              <span class="kpi-pill gold tabular">Existentes: <span id="users-existing-count">0</span></span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">
+              Usuarios internos del panel administrativo (independientes de las cuentas de clientes en Mi Cuenta).
+            </p>
+            <form id="create-user-form">
+              <div class="form-group">
+                <label>Nombre Completo *</label>
+                <input type="text" id="new-user-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Correo Electrónico *</label>
+                <input type="email" id="new-user-email" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label>Contraseña *</label>
+                <input type="password" id="new-user-pass" class="form-control" minlength="6" required />
+              </div>
+              <div class="form-group">
+                <label>Rol *</label>
+                <select id="new-user-role" class="form-control" required>
+                  <option value="Administrador">Administrador</option>
+                  <option value="Socio">Socio</option>
+                  <option value="Vendedor">Vendedor</option>
+                </select>
+              </div>
+              <button type="submit" id="create-user-btn" class="btn btn-primary btn-block">Crear Usuario</button>
+            </form>
+          </div>
+
+          <div class="bento-box col-7">
+            <div class="bento-head">
+              <h2>Usuarios Existentes (<span class="tabular" id="users-header-count">0</span>)</h2>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody">
+                  <tr><td colspan="4" style="text-align:center;">Cargando...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-row">
+          <div class="bento-box col-6">
+            <div class="bento-head">
+              <h2>Cambiar Mi Contraseña</h2>
+              <small>Confirma tu contraseña actual</small>
+            </div>
+            <form id="change-password-form">
+              <div class="form-group">
+                <label for="current-pass-input">Contraseña actual *</label>
+                <input type="password" id="current-pass-input" class="form-control" required />
+              </div>
+              <div class="form-grid-2 form-group">
+                <div>
+                  <label for="new-pass-input">Nueva contraseña *</label>
+                  <input type="password" id="new-pass-input" class="form-control" minlength="6" required />
+                </div>
+                <div>
+                  <label for="confirm-new-pass-input">Confirmar nueva contraseña *</label>
+                  <input type="password" id="confirm-new-pass-input" class="form-control" minlength="6" required />
+                </div>
+              </div>
+              <button type="submit" id="change-pass-btn" class="btn btn-gold">🔒 Actualizar Contraseña</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 9. CONFIGURACIÓN ==================== -->
+      <section id="sec-avanzadas" class="admin-section">
+        <div class="bento-row">
+          <div class="bento-box col-6">
+            <div class="bento-head">
+              <h2>Datos de Contacto</h2>
+            </div>
+            <form id="settings-form">
+              <div class="form-group">
+                <label>WhatsApp Principal</label>
+                <input type="text" id="set-wa-1" class="form-control" value="+507 6595-5195" />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Secundario</label>
+                <input type="text" id="set-wa-2" class="form-control" value="+507 6420-6140" />
+              </div>
+              <div class="form-group">
+                <label>Correo de Contacto</label>
+                <input type="email" id="set-email" class="form-control" value="info@buyandrent24.com" />
+              </div>
+              <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            </form>
+          </div>
+
+          <div class="bento-box col-6" id="wipe-db-box" style="border-color: rgba(239, 68, 68, 0.35); display:none;">
+            <div class="bento-head">
+              <h2 style="color: var(--danger);">Limpiar Base de Datos</h2>
+              <small>Protegido por contraseña</small>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:14px;">
+              Elimina todas las publicaciones, citas, clientes, propuestas, entradas del blog y sesiones registradas.
+            </p>
+            <div class="form-group">
+              <label for="wipe-admin-password">Tu contraseña de administrador *</label>
+              <input type="password" id="wipe-admin-password" class="form-control" placeholder="Ingresa tu contraseña" oninput="toggleWipeBtn()" />
+            </div>
+            <div class="form-group">
+              <label for="confirm-wipe-input">Escribe <strong>LIMPIAR TODO</strong> para habilitar:</label>
+              <input type="text" id="confirm-wipe-input" class="form-control" placeholder="LIMPIAR TODO" oninput="toggleWipeBtn()" />
+            </div>
+            <button type="button" id="wipe-db-btn" class="btn btn-danger btn-block" disabled onclick="wipeDatabase()">
+              🗑️ Vaciar Base de Datos
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="dash-footer">
+      <div class="dash-footer-inner">
+        <div>
+          <strong>BUYANDRENT24</strong> · +15 años de experiencia en bienes raíces en todo Panamá
+          <span style="display:block; color:rgba(255,255,255,0.75); font-size:0.8rem; margin-top:2px;">
+            San Carlos, The Village Beach Residence, Panamá Oeste · +507 6595-5195 / +507 6420-6140
+          </span>
+        </div>
+        <div>
+          Correo electrónico: <a href="mailto:info@buyandrent24.com">info@buyandrent24.com</a>
+        </div>
+      </div>
+      <div class="signature">
+        <span class="sig-name">BUYANDRENT24</span>
+        <small>Firma del sitio · Panel Administrativo Bento Finance</small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== VENTANA FLOTANTE DE DETALLES DE CITA ==================== -->
+  <div id="detail-modal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 style="font-size:1.08rem; font-weight:800;">Detalles de la Cita</h3>
+        <button type="button" class="btn btn-outline btn-xs" onclick="closeDetailModal()">✕ Cerrar</button>
+      </div>
+      <div id="detail-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VENTANA FLOTANTE DE IMAGEN ==================== -->
+  <div id="img-modal" class="modal-backdrop" onclick="if(event.target===this) closeImgModal()">
+    <div class="modal-card" style="max-width: 840px;">
+      <div class="modal-head">
+        <h3 style="font-size:1.02rem; font-weight:800;">Vista previa de imagen</h3>
+        <button type="button" class="btn btn-outline btn-xs" onclick="closeImgModal()">✕ Cerrar</button>
+      </div>
+      <img id="img-modal-src" alt="Vista previa" style="width:100%; border-radius:14px; display:block;" />
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- ==================== FIREBASE SDK v13.5.0 ==================== -->
+  <script type="module">
+    import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut,
+      createUserWithEmailAndPassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      getDocs,
+      getDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7S33eOlF5BkH27bhtEn5rrQ93DnUmFbI",
+      authDomain: "buyandrent24-4f443.firebaseapp.com",
+      projectId: "buyandrent24-4f443",
+      storageBucket: "buyandrent24-4f443.firebasestorage.app",
+      messagingSenderId: "379375069269",
+      appId: "1:379375069269:web:a29748f130ea8942ef0cdc",
+      measurementId: "G-3YF8WQ5N8V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // Colección donde se guardan las entradas del blog.
+    // Normal: "blog_posts". Alternativa de emergencia: "site_settings".
+    const BLOG_COLLECTION = "blog_posts";
+    const isBlogDoc = (d) => BLOG_COLLECTION !== "site_settings" || d.docType === "blog";
+
+    let allProperties = [];
+    let allInquiries = [];
+    let allAppointments = [];
+    let allClients = [];
+    let allSessions = [];
+    let allUsers = [];
+    let allProposals = [];
+    let allBlogPosts = [];
+    let currentAppointmentsList = [];
+    let currentProposalsList = [];
+
+    let currentRole = "Administrador";
+    let isFirstSnapshotLoad = true;
+    const knownIncomingIds = new Set();
+
+    let galleryItems = [];
+    let previewSlots = [null, null, null];
+    let dashBlogPickedImages = [];
+    let dashBlogEditId = null;
+    let marketChartInstance = null;
+    let unsubList = [];
+
+    const nowDate = new Date();
+    let calYear = nowDate.getFullYear();
+    let calMonth = nowDate.getMonth();
+    let selectedCalDate = nowDate.toISOString().slice(0, 10);
+
+    const CATEGORY_LABELS = {
+      APARTAMENTOS: "Apartamentos",
+      CASAS: "Casas / Villas",
+      TERRENOS: "Terrenos",
+      FINCAS: "Fincas",
+      GRANJAS: "Fincas",
+      PROYECTOS: "Proyectos"
+    };
+
+    function getCategoryLabel(cat) {
+      const code = String(cat || "APARTAMENTOS").toUpperCase();
+      return CATEGORY_LABELS[code] || (code === "GRANJAS" ? "Fincas" : cat);
+    }
+
+    function splitFullName(fullName = "") {
+      const parts = String(fullName).trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return { firstName: "Cliente", lastName: "-" };
+      if (parts.length === 1) return { firstName: parts[0], lastName: "-" };
+      return {
+        firstName: parts.slice(0, -1).join(" "),
+        lastName: parts[parts.length - 1]
+      };
+    }
+
+    let rafId = null;
+    function scheduleRefresh() {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        rebuildAppointmentsAndClientView();
+        rebuildAllProposalsView();
+        renderClientHistory();
+        updateStats();
+      });
+    }
+
+    window.playAppleChime = () => {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = [
+          { freq: 1046.50, start: 0.00, dur: 0.14 },
+          { freq: 1318.51, start: 0.09, dur: 0.14 },
+          { freq: 1567.98, start: 0.18, dur: 0.28 }
+        ];
+        notes.forEach(n => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(n.freq, now + n.start);
+          gain.gain.setValueAtTime(0.0001, now + n.start);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + n.start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.start + n.dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.start);
+          osc.stop(now + n.start + n.dur + 0.02);
+        });
+      } catch (_) {}
+    };
+
+    function triggerIncomingAlert(label) {
+      playAppleChime();
+      showToast(`🔔 Nueva notificación: ${label}`);
+    }
+
+    window.showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { t.style.display = "none"; }, 3400);
+    };
+
+    window.toggleTheme = () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      document.getElementById("theme-toggle-btn").textContent = isDark ? "🌙 Modo Oscuro" : "☀️ Modo Claro";
+    };
+
+    window.openImgModal = (src) => {
+      if (!src) return;
+      document.getElementById("img-modal-src").src = src;
+      document.getElementById("img-modal").classList.add("open");
+    };
+
+    window.closeImgModal = () => {
+      document.getElementById("img-modal").classList.remove("open");
+      document.getElementById("img-modal-src").src = "";
+    };
+
+    function applyRolePermissions(role) {
+      currentRole = role || "Administrador";
+      const isAdmin = currentRole.toLowerCase() === "administrador";
+      document.getElementById("admin-role-label").textContent = currentRole;
+      document.getElementById("wipe-db-box").style.display = isAdmin ? "block" : "none";
+      if (!isAdmin) {
+        document.getElementById("confirm-wipe-input").value = "";
+        document.getElementById("wipe-admin-password").value = "";
+        document.getElementById("wipe-db-btn").disabled = true;
+      }
+    }
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      const errBox = document.getElementById("login-error");
+      const btn = document.getElementById("login-btn");
+
+      errBox.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        logEvent(analytics, "admin_login", { email });
+      } catch (_) {
+        errBox.textContent = "Correo o contraseña incorrectos.";
+        errBox.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Ingresar al Panel";
+      }
+    });
+
+    function cleanupListeners() {
+      unsubList.forEach(fn => {
+        try { if (typeof fn === "function") fn(); } catch (_) {}
+      });
+      unsubList = [];
+      started = false;
+      isFirstSnapshotLoad = true;
+    }
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      cleanupListeners();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById("login-screen").style.display = "none";
+        document.getElementById("admin-app").style.display = "flex";
+        document.getElementById("admin-email-label").textContent = user.email;
+
+        let role = "Administrador";
+        try {
+          const uDoc = await getDoc(doc(db, "admin_users", user.uid));
+          if (uDoc.exists() && uDoc.data().role) role = uDoc.data().role;
+        } catch (_) {}
+        applyRolePermissions(role);
+
+        initListeners();
+        loadSettings();
+      } else {
+        cleanupListeners();
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("admin-app").style.display = "none";
+      }
+    });
+
+    const titles = {
+      "sec-resumen": "Resumen Financiero",
+      "sec-cargar": "Publicar Propiedad",
+      "sec-propiedades": "Catálogo Activo",
+      "sec-bandeja": "Bandeja de Recibidos",
+      "sec-clientes": "Historial de cliente",
+      "sec-propuestas": "Todas las propuestas",
+      "sec-blog": "Blog",
+      "sec-usuarios": "Usuarios",
+      "sec-avanzadas": "Configuración"
+    };
+
+    window.switchSection = (secId) => {
+      document.querySelectorAll(".admin-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+      document.getElementById(secId)?.classList.add("active");
+      document.querySelector(`.nav-item[data-section="${secId}"]`)?.classList.add("active");
+      document.getElementById("page-title").textContent = titles[secId] || "Panel";
+      closeMobileSidebar();
+    };
+
+    window.closeMobileSidebar = () => {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebar-backdrop").classList.remove("show");
+    };
+
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => switchSection(btn.dataset.section));
+    });
+
+    document.getElementById("mobile-menu-toggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("sidebar-backdrop").classList.toggle("show");
+    });
+
+    function isProposalDoc(item) {
+      const t = String(item.type || "").toUpperCase();
+      const subj = String(item.subject || "").toLowerCase();
+      return t.includes("PROPUESTA") || t.includes("PUBLICACION") || subj.includes("propuesta");
+    }
+
+    function isAppointmentDoc(item) {
+      if (isProposalDoc(item)) return false;
+      const t = String(item.type || "").toUpperCase();
+      const subj = String(item.subject || "").toLowerCase();
+      return t.includes("CITA") || subj.includes("cita") || Boolean(item.appointmentDate) || Boolean(item.date);
+    }
+
+    function rebuildAppointmentsAndClientView() {
+      const mergedMap = new Map();
+
+      allAppointments.forEach(a => {
+        mergedMap.set(a.id, {
+          id: a.id,
+          sourceCol: "appointments",
+          clientName: a.clientName || a.name || "Cliente",
+          phone: a.phone || a.whatsapp || "",
+          email: a.email || "",
+          subject: a.subject || "Cita inmobiliaria",
+          notes: a.notes || a.message || "",
+          appointmentDate: a.appointmentDate || a.date || "",
+          appointmentTime: a.appointmentTime || a.time || "",
+          status: a.status || "Pendiente",
+          createdAt: a.createdAt
+        });
+      });
+
+      allInquiries.forEach(inq => {
+        if (isProposalDoc(inq)) return;
+        if (isAppointmentDoc(inq) || !mergedMap.has(inq.id)) {
+          mergedMap.set(inq.id, {
+            id: inq.id,
+            sourceCol: "inquiries",
+            clientName: inq.name || inq.clientName || "Cliente",
+            phone: inq.phone || inq.whatsapp || "",
+            email: inq.email || "",
+            subject: inq.subject || inq.propertyTitle || "Solicitud de cita",
+            notes: inq.message || inq.notes || "",
+            appointmentDate: inq.appointmentDate || inq.date || "",
+            appointmentTime: inq.appointmentTime || inq.time || "",
+            status: inq.status || "Pendiente",
+            createdAt: inq.createdAt
+          });
+        }
+      });
+
+      currentAppointmentsList = Array.from(mergedMap.values()).sort((a, b) => {
+        const msA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+        const msB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+        return msB - msA;
+      });
+
+      const pendingCount = currentAppointmentsList.filter(x => ["Pendiente", "Nueva"].includes(x.status)).length;
+      document.getElementById("badge-inquiries").textContent = pendingCount;
+
+      renderAppointmentsFloatingCards();
+      renderFinancialAgendaPreview(currentAppointmentsList);
+      if (document.getElementById("calendar-drawer").classList.contains("open")) {
+        renderCalendarMonth();
+      }
+    }
+
+    function rebuildAllProposalsView() {
+      const combined = [];
+
+      allProposals.forEach(p => {
+        combined.push({
+          id: p.id,
+          sourceCol: "sale_proposals",
+          operation: p.operation || "Venta",
+          clientFirstName: p.clientFirstName || "",
+          clientLastName: p.clientLastName || "",
+          clientEmail: p.clientEmail || "",
+          clientWhatsapp: p.clientWhatsapp || "",
+          propertyTitle: p.propertyTitle || "Propiedad",
+          category: p.category || "APARTAMENTOS",
+          price: p.price || 0,
+          province: p.province || "",
+          location: p.location || "",
+          description: p.description || "",
+          images: Array.isArray(p.images) ? p.images : [],
+          status: p.status || "Pendiente",
+          createdAt: p.createdAt
+        });
+      });
+
+      allInquiries.forEach(inq => {
+        if (!isProposalDoc(inq)) return;
+        const split = splitFullName(inq.name || "");
+        const galleryFromInq = Array.isArray(inq.gallery) ? inq.gallery : (Array.isArray(inq.images) ? inq.images : []);
+        combined.push({
+          id: inq.id,
+          sourceCol: "inquiries",
+          operation: inq.operation || "Venta / Alquiler",
+          clientFirstName: inq.firstName || split.firstName,
+          clientLastName: inq.lastName || split.lastName,
+          clientEmail: inq.email || "",
+          clientWhatsapp: inq.whatsapp || inq.phone || "",
+          propertyTitle: inq.propertyTitle || inq.subject || `${inq.operation || "Propuesta"} – ${inq.location || "Panamá"}`,
+          category: inq.category || "CASAS",
+          price: inq.price || 0,
+          province: inq.province || "",
+          location: inq.location || "",
+          description: inq.message || inq.description || "",
+          images: galleryFromInq,
+          status: inq.status || "Pendiente",
+          createdAt: inq.createdAt
+        });
+      });
+
+      combined.sort((a, b) => {
+        const msA = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+        const msB = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+        return msB - msA;
+      });
+
+      currentProposalsList = combined;
+      document.getElementById("badge-proposals").textContent = combined.length;
+      renderSaleProposals();
+    }
+
+    let started = false;
+    function initListeners() {
+      if (started || !auth.currentUser) return;
+      started = true;
+
+      unsubList.push(onSnapshot(
+        query(collection(db, BLOG_COLLECTION), orderBy("createdAt", "desc")),
+        (snap) => {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added") {
+              const key = `post_${ch.doc.id}`;
+              if (!isFirstSnapshotLoad && !knownIncomingIds.has(key)) {
+                triggerIncomingAlert("Nueva publicación en el blog");
+              }
+              knownIncomingIds.add(key);
+            }
+          });
+          allBlogPosts = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(isBlogDoc);
+          document.getElementById("badge-blog").textContent = allBlogPosts.length;
+          renderBlogPostsAdmin();
+        },
+        (err) => {
+          showToast(`❌ Blog (${err.code || "firestore"}): ${err.message}`);
+        }
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "properties"), orderBy("createdAt", "desc")),
+        (snap) => {
+          allProperties = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          document.getElementById("badge-props").textContent = allProperties.length;
+          updateStats();
+          renderPropertiesGrid();
+        },
+        (err) => {
+          showToast(`❌ Propiedades (${err.code || "firestore"}): ${err.message}`);
+        }
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "appointments"), orderBy("createdAt", "desc")),
+        (snap) => {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added") {
+              const key = `apt_${ch.doc.id}`;
+              if (!isFirstSnapshotLoad && !knownIncomingIds.has(key)) {
+                triggerIncomingAlert("Nueva cita recibida");
+              }
+              knownIncomingIds.add(key);
+            }
+          });
+          allAppointments = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          scheduleRefresh();
+        },
+        () => {}
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "inquiries"), orderBy("createdAt", "desc")),
+        (snap) => {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added") {
+              const data = ch.doc.data();
+              const key = `inq_${ch.doc.id}`;
+              if (!isFirstSnapshotLoad && !knownIncomingIds.has(key)) {
+                triggerIncomingAlert(isProposalDoc(data) ? "Nueva propuesta recibida" : "Nueva cita recibida");
+              }
+              knownIncomingIds.add(key);
+            }
+          });
+          isFirstSnapshotLoad = false;
+          allInquiries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          scheduleRefresh();
+        },
+        () => { isFirstSnapshotLoad = false; }
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "clients"), orderBy("createdAt", "desc")),
+        (snap) => {
+          allClients = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderClientHistory();
+        },
+        () => {}
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "sale_proposals"), orderBy("createdAt", "desc")),
+        (snap) => {
+          snap.docChanges().forEach(ch => {
+            if (ch.type === "added") {
+              const key = `prop_${ch.doc.id}`;
+              if (!isFirstSnapshotLoad && !knownIncomingIds.has(key)) {
+                triggerIncomingAlert("Nueva propuesta recibida");
+              }
+              knownIncomingIds.add(key);
+            }
+          });
+          allProposals = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          scheduleRefresh();
+        },
+        () => {}
+      ));
+
+      unsubList.push(onSnapshot(
+        query(collection(db, "visitor_sessions"), orderBy("lastSeen", "desc")),
+        (snap) => {
+          allSessions = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          updateStats();
+          renderCookieJourney();
+        },
+        () => {}
+      ));
+
+      unsubList.push(onSnapshot(
+        collection(db, "admin_users"),
+        (snap) => {
+          allUsers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          const count = allUsers.length;
+          document.getElementById("badge-users").textContent = count;
+          document.getElementById("users-existing-count").textContent = count;
+          document.getElementById("users-header-count").textContent = count;
+          if (auth.currentUser) {
+            const mine = allUsers.find(u => u.id === auth.currentUser.uid || u.email === auth.currentUser.email);
+            if (mine?.role) applyRolePermissions(mine.role);
+          }
+          renderUsersTable();
+        },
+        () => {}
+      ));
+    }
+
+    function updateStats() {
+      const activeProps = allProperties.filter(p => p.active !== false && p.status !== "Apagada" && p.status !== "Vendida" && p.status !== "Alquilada");
+      const portfolioSum = activeProps.reduce((acc, p) => acc + (Number(p.price) || Number(p.salePrice) || 0), 0);
+      const vendidas = allProperties.filter(p => p.status === "Vendida").length;
+      const alquiladas = allProperties.filter(p => p.status === "Alquilada").length;
+      const enTramite = allProperties.filter(p => p.status === "En trámite").length;
+      const destacadas = allProperties.filter(p => Boolean(p.featured)).length;
+
+      const pendingAppts = currentAppointmentsList.filter(a => ["Pendiente", "Nueva"].includes(a.status)).length;
+      const scheduledAppts = currentAppointmentsList.filter(a => ["Aceptada", "Agendada"].includes(a.status)).length;
+
+      document.getElementById("kpi-portfolio-val").textContent = "$" + portfolioSum.toLocaleString("en-US");
+      document.getElementById("kpi-disponibles").textContent = activeProps.length;
+      document.getElementById("kpi-pending-appointments").textContent = pendingAppts;
+      document.getElementById("kpi-appointments-sub").textContent = `${scheduledAppts} agendadas · ${pendingAppts} pendientes`;
+      document.getElementById("kpi-closed").textContent = vendidas + alquiladas;
+      document.getElementById("kpi-closed-detail").textContent = `${vendidas} vendidas · ${alquiladas} alquiladas · ${enTramite} en trámite`;
+      document.getElementById("kpi-destacadas").textContent = destacadas;
+      document.getElementById("kpi-visitors").textContent = allSessions.length;
+      document.getElementById("kpi-pageviews").textContent = allSessions.reduce((a, s) => a + (Array.isArray(s.path) ? s.path.length : 1), 0);
+
+      const ctx = document.getElementById("marketChart");
+      if (!ctx) return;
+      if (marketChartInstance) marketChartInstance.destroy();
+      marketChartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Disponibles", "Vendidas", "Alquiladas", "En trámite", "Destacadas"],
+          datasets: [{
+            data: [activeProps.length, vendidas, alquiladas, enTramite, destacadas],
+            backgroundColor: ["#14213D", "#10b981", "#FCA311", "#6366f1", "#64748b"],
+            borderRadius: 10
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    }
+
+    function renderFinancialAgendaPreview(appts) {
+      const box = document.getElementById("financial-agenda-preview");
+      const pendingOrUpcoming = appts.filter(a => a.status !== "Completada" && a.status !== "Cancelada").slice(0, 4);
+      if (!pendingOrUpcoming.length) {
+        box.innerHTML = `<p style="color:var(--text-muted); font-size:0.84rem; text-align:center; padding:18px;">No hay citas pendientes en la agenda.</p>`;
+        return;
+      }
+
+      box.innerHTML = pendingOrUpcoming.map(a => {
+        const badgeCls = ["Pendiente", "Nueva"].includes(a.status) ? "kpi-pill gold" : "kpi-pill";
+        const scheduleText = [a.appointmentDate, a.appointmentTime].filter(Boolean).join(" · ") || "Por definir fecha";
+        return `
+          <div style="border:1px solid var(--border); background:var(--bg-subtle); border-radius:14px; padding:12px; box-shadow:0 6px 16px -8px rgba(15,23,42,0.12);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong style="font-size:0.9rem;">${escapeHtml(a.clientName)}</strong>
+              <span class="${badgeCls}">${escapeHtml(a.status)}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(a.subject)}</div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--navy); margin-top:6px;">
+              🗓️ ${escapeHtml(scheduleText)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCookieJourney() {
+      const tbody = document.getElementById("cookie-journey-tbody");
+      if (!allSessions.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Sin sesiones registradas aún.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allSessions.slice(0, 10).map(s => {
+        const pathStr = Array.isArray(s.path) ? s.path.join(" → ") : (s.currentPage || "/");
+        const date = s.lastSeen?.toDate ? s.lastSeen.toDate().toLocaleString("es-PA") : "Hoy";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.cookieId || s.id.slice(0, 10))}</strong></td>
+            <td>${escapeHtml(s.lang || "ES")} · ${escapeHtml(s.device || "Web")}</td>
+            <td style="font-size:0.8rem;">${escapeHtml(pathStr)}</td>
+            <td style="font-size:0.78rem; color:var(--text-muted);">${date}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.seedSampleAnalytics = async () => {
+      if (!auth.currentUser) return;
+      const id = "BR24-" + Math.floor(100000 + Math.random() * 900000);
+      await setDoc(doc(db, "visitor_sessions", id), {
+        cookieId: id,
+        lang: "ES",
+        device: "Web",
+        path: ["/", "/propiedades"],
+        lastSeen: serverTimestamp()
+      });
+      showToast("Visita registrada");
+    };
+
+    window.toggleDualPriceFields = () => {
+      const mod = document.querySelector('input[name="prop-modality"]:checked')?.value || "VENTA";
+      const isDual = mod === "VENTA Y ALQUILER";
+
+      document.getElementById("single-price-wrap").style.display = isDual ? "none" : "block";
+      document.getElementById("dual-sale-price-wrap").style.display = isDual ? "block" : "none";
+      document.getElementById("dual-rent-price-wrap").style.display = isDual ? "block" : "none";
+
+      const singleInp = document.getElementById("prop-price");
+      const saleInp = document.getElementById("prop-sale-price");
+      const rentInp = document.getElementById("prop-rent-price");
+
+      if (isDual) {
+        singleInp.required = false;
+        saleInp.required = true;
+        rentInp.required = true;
+      } else {
+        singleInp.required = true;
+        saleInp.required = false;
+        rentInp.required = false;
+        document.getElementById("lbl-single-price").textContent =
+          mod === "ALQUILER" ? "Precio Alquiler Mensual (USD $) *" :
+          mod === "VACACIONAL" ? "Precio Vacacional (USD $) *" : "Precio (USD $) *";
+      }
+    };
+
+    async function compressImageForFirestore(file) {
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = objectUrl;
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+        try { if (img.decode) await img.decode(); } catch (_) {}
+
+        const profiles = [
+          { maxDim: 640, quality: 0.52 },
+          { maxDim: 520, quality: 0.45 },
+          { maxDim: 420, quality: 0.38 }
+        ];
+        let bestDataUrl = "";
+        for (const prof of profiles) {
+          let w = img.naturalWidth || img.width || 600;
+          let h = img.naturalHeight || img.height || 450;
+          if (w > h && w > prof.maxDim) {
+            h = Math.round((h * prof.maxDim) / w);
+            w = prof.maxDim;
+          } else if (h >= w && h > prof.maxDim) {
+            w = Math.round((w * prof.maxDim) / h);
+            h = prof.maxDim;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          bestDataUrl = canvas.toDataURL("image/jpeg", prof.quality);
+          if (bestDataUrl.length < 160000) break;
+        }
+        return { previewUrl: objectUrl, dataUrl: bestDataUrl };
+      } catch (_) {
+        URL.revokeObjectURL(objectUrl);
+        return null;
+      }
+    }
+
+    document.getElementById("img-file-input").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const btn = document.getElementById("publish-prop-btn");
+      btn.disabled = true;
+      showToast(`Comprimiendo ${files.length} imagen(es)...`);
+      let addedCount = 0;
+      for (const file of files) {
+        const item = await compressImageForFirestore(file);
+        if (item) {
+          galleryItems.push(item);
+          addedCount++;
+          renderGalleryManager();
+        }
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      e.target.value = "";
+      btn.disabled = false;
+      if (addedCount > 0) {
+        showToast("✅ Imágenes comprimidas y listas");
+      } else {
+        showToast("⚠️ No se pudo procesar la imagen seleccionada");
+      }
+    });
+
+    window.addImageUrl = () => {
+      const inp = document.getElementById("img-url-input");
+      const val = inp.value.trim();
+      if (!val) return;
+      galleryItems.push({ previewUrl: val, dataUrl: val });
+      inp.value = "";
+      renderGalleryManager();
+      showToast("✅ Imagen agregada");
+    };
+
+    window.assignPreviewSlot = (imgIdx, slotPos) => {
+      const prevSlot = previewSlots.indexOf(imgIdx);
+      if (prevSlot !== -1) previewSlots[prevSlot] = null;
+      previewSlots[slotPos] = imgIdx;
+      renderGalleryManager();
+    };
+
+    window.clearPreviewSlot = (slotPos) => {
+      previewSlots[slotPos] = null;
+      renderGalleryManager();
+    };
+
+    window.removeImage = (idx) => {
+      const removed = galleryItems[idx];
+      if (removed?.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(removed.previewUrl);
+      galleryItems.splice(idx, 1);
+      previewSlots = previewSlots.map(slotVal => {
+        if (slotVal === idx) return null;
+        if (typeof slotVal === "number" && slotVal > idx) return slotVal - 1;
+        return slotVal;
+      });
+      renderGalleryManager();
+    };
+
+    function renderGalleryManager() {
+      document.getElementById("gallery-counter-badge").textContent = `${galleryItems.length} foto(s) en galería`;
+      const slotsBox = document.getElementById("preview-slots-box");
+      slotsBox.innerHTML = [0, 1, 2].map(slot => {
+        const imgIdx = previewSlots[slot];
+        const item = (typeof imgIdx === "number" && galleryItems[imgIdx]) ? galleryItems[imgIdx] : null;
+        return `
+          <div class="preview-slot-card ${item ? "filled" : ""}">
+            <div class="preview-slot-thumb">
+              ${item ? `<img src="${escapeAttr(item.previewUrl)}" alt="Vista Previa ${slot + 1}" />` : `<span>Sin asignar</span>`}
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <strong style="font-size:0.78rem;">Vista Previa #${slot + 1}</strong>
+              ${item ? `<button type="button" class="btn btn-outline btn-xs" onclick="clearPreviewSlot(${slot})">Quitar</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const grid = document.getElementById("gallery-grid");
+      if (!galleryItems.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); font-size:0.84rem; grid-column:1/-1;">Sube fotos arriba para verlas aquí y elegir las de Vista Previa.</p>`;
+        return;
+      }
+
+      grid.innerHTML = galleryItems.map((item, idx) => {
+        const slotPos = previewSlots.indexOf(idx);
+        const isSelected = slotPos !== -1;
+        return `
+          <div class="gal-card ${isSelected ? "selected" : ""}">
+            ${isSelected ? `<span class="gal-badge">★ Previa #${slotPos + 1}</span>` : ""}
+            <button type="button" class="gal-del" onclick="removeImage(${idx})" title="Eliminar">✕</button>
+            <img src="${escapeAttr(item.previewUrl)}" alt="Foto ${idx + 1}" />
+            <div class="gal-actions">
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-align:center;">Vista Previa:</span>
+              <div class="gal-slot-btns">
+                <button type="button" class="btn ${slotPos === 0 ? "btn-gold" : "btn-outline"} btn-xs" onclick="assignPreviewSlot(${idx}, 0)">#1</button>
+                <button type="button" class="btn ${slotPos === 1 ? "btn-gold" : "btn-outline"} btn-xs" onclick="assignPreviewSlot(${idx}, 1)">#2</button>
+                <button type="button" class="btn ${slotPos === 2 ? "btn-gold" : "btn-outline"} btn-xs" onclick="assignPreviewSlot(${idx}, 2)">#3</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function slugify(text) {
+      return text.toString().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)+/g, "");
+    }
+
+    document.getElementById("property-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) {
+        showToast("⚠️ Inicia sesión nuevamente.");
+        return;
+      }
+
+      const title = document.getElementById("prop-title").value.trim();
+      const modality = document.querySelector('input[name="prop-modality"]:checked')?.value || "VENTA";
+      const isDual = modality === "VENTA Y ALQUILER";
+
+      const rawSinglePrice = document.getElementById("prop-price").value.trim();
+      const rawSalePrice = document.getElementById("prop-sale-price").value.trim();
+      const rawRentPrice = document.getElementById("prop-rent-price").value.trim();
+
+      if (isDual) {
+        if (rawSalePrice === "" || rawRentPrice === "") {
+          showToast("⚠️ Completa el Precio de Venta y el Precio de Alquiler Mensual.");
+          return;
+        }
+      } else {
+        if (rawSinglePrice === "") {
+          showToast("⚠️ Completa el Precio de la propiedad.");
+          return;
+        }
+      }
+
+      const salePrice = isDual ? Number(rawSalePrice) : Number(rawSinglePrice);
+      const rentPrice = isDual ? Number(rawRentPrice) : (modality === "ALQUILER" ? Number(rawSinglePrice) : null);
+      const primaryPrice = isDual ? salePrice : Number(rawSinglePrice);
+
+      const category = document.getElementById("prop-category").value || "APARTAMENTOS";
+      const bedroomsRaw = document.getElementById("prop-bedrooms").value.trim();
+      const bathroomsRaw = document.getElementById("prop-bathrooms").value.trim();
+      const sqmRaw = document.getElementById("prop-sqm").value.trim();
+
+      const bedrooms = bedroomsRaw !== "" && !isNaN(Number(bedroomsRaw)) ? Number(bedroomsRaw) : null;
+      const bathrooms = bathroomsRaw !== "" && !isNaN(Number(bathroomsRaw)) ? Number(bathroomsRaw) : null;
+      const sqm = sqmRaw !== "" && !isNaN(Number(sqmRaw)) ? Number(sqmRaw) : null;
+
+      const province = document.getElementById("prop-province").value;
+      const location = document.getElementById("prop-location").value.trim();
+      const mapsUrl = document.getElementById("prop-maps-url").value.trim();
+      const description = document.getElementById("prop-desc").value.trim();
+
+      if (!title || isNaN(primaryPrice) || primaryPrice < 0 || (isDual && (isNaN(rentPrice) || rentPrice < 0)) || !location || !description) {
+        showToast("⚠️ Completa Título, Precio(s) válidos, Ubicación y Descripción.");
+        return;
+      }
+
+      if (!galleryItems.length) {
+        showToast("⚠️ Agrega al menos 1 foto a la galería.");
+        return;
+      }
+
+      const selectedPreview = previewSlots
+        .filter(idx => typeof idx === "number" && galleryItems[idx])
+        .map(idx => galleryItems[idx].dataUrl);
+
+      const allUrls = galleryItems.map(item => item.dataUrl);
+      const restImages = allUrls.filter((_, idx) => !previewSlots.includes(idx));
+      const finalImages = [...selectedPreview, ...restImages];
+
+      const finalDocPayload = {
+        titleEs: title,
+        titleEn: title,
+        price: primaryPrice,
+        salePrice: isDual ? salePrice : (modality === "VENTA" ? primaryPrice : null),
+        rentPrice: isDual ? rentPrice : (modality === "ALQUILER" ? primaryPrice : null),
+        category,
+        operation: modality,
+        objective: modality,
+        priceNote: isDual
+          ? `Venta: $${salePrice.toLocaleString("en-US")} · Alquiler: $${rentPrice.toLocaleString("en-US")}/mes`
+          : (modality === "ALQUILER" ? "Mensuales" : (modality === "VACACIONAL" ? "Por noche" : "Precio de Venta")),
+        bedrooms,
+        bathrooms,
+        sqm,
+        areaM2: sqm,
+        province,
+        zone: location,
+        location,
+        mapsUrl,
+        descriptionEs: description,
+        descriptionEn: description,
+        images: finalImages,
+        previewImages: selectedPreview,
+        coverImage: selectedPreview[0] || finalImages[0]
+      };
+
+      const estimatedBytes = new Blob([JSON.stringify(finalDocPayload)]).size;
+      if (estimatedBytes > 900000) {
+        const kbActual = Math.round(estimatedBytes / 1024);
+        showToast(`⚠️ El documento pesa ~${kbActual} KB (límite Firestore: 1024 KB). Elimina 1 o 2 fotos.`);
+        return;
+      }
+
+      const btn = document.getElementById("publish-prop-btn");
+      btn.disabled = true;
+      btn.textContent = "Publicando...";
+
+      const id = document.getElementById("prop-id").value.trim();
+      const code = "BR24-" + Math.floor(1000 + Math.random() * 9000);
+      finalDocPayload.updatedAt = serverTimestamp();
+
+      try {
+        if (id) {
+          await updateDoc(doc(db, "properties", id), finalDocPayload);
+          showToast("✅ Publicación actualizada");
+        } else {
+          finalDocPayload.code = code;
+          finalDocPayload.slug = `${slugify(title) || "propiedad"}-${code.toLowerCase()}`;
+          finalDocPayload.active = true;
+          finalDocPayload.status = "Disponible";
+          finalDocPayload.featured = false;
+          finalDocPayload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "properties"), finalDocPayload);
+          showToast("✅ Propiedad publicada");
+        }
+        resetPropertyForm();
+        switchSection("sec-propiedades");
+      } catch (err) {
+        showToast(`❌ Error (${err.code || "firestore"}): ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar y Publicar";
+      }
+    });
+
+    window.resetPropertyForm = () => {
+      galleryItems.forEach(item => {
+        if (item.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(item.previewUrl);
+      });
+      document.getElementById("property-form").reset();
+      document.getElementById("prop-id").value = "";
+      document.getElementById("prop-category").value = "APARTAMENTOS";
+      document.getElementById("form-mode-title").textContent = "Datos de la Publicación";
+      galleryItems = [];
+      previewSlots = [null, null, null];
+      toggleDualPriceFields();
+      renderGalleryManager();
+    };
+
+    window.editProperty = (id) => {
+      const p = allProperties.find(item => item.id === id);
+      if (!p) return;
+
+      resetPropertyForm();
+      switchSection("sec-cargar");
+      document.getElementById("form-mode-title").textContent = `Editando: ${p.titleEs || ""}`;
+      document.getElementById("prop-id").value = p.id;
+      document.getElementById("prop-title").value = p.titleEs || "";
+
+      const rawCat = String(p.category || "APARTAMENTOS").toUpperCase();
+      document.getElementById("prop-category").value = rawCat === "GRANJAS" ? "FINCAS" : rawCat;
+
+      const opVal = p.operation || p.objective || "VENTA";
+      const modRadio = document.querySelector(`input[name="prop-modality"][value="${opVal}"]`);
+      if (modRadio) modRadio.checked = true;
+      toggleDualPriceFields();
+
+      if (opVal === "VENTA Y ALQUILER") {
+        document.getElementById("prop-sale-price").value = p.salePrice ?? p.price ?? "";
+        document.getElementById("prop-rent-price").value = p.rentPrice ?? "";
+      } else {
+        document.getElementById("prop-price").value = p.price ?? p.salePrice ?? p.rentPrice ?? 0;
+      }
+
+      document.getElementById("prop-bedrooms").value = p.bedrooms ?? "";
+      document.getElementById("prop-bathrooms").value = p.bathrooms ?? "";
+      document.getElementById("prop-sqm").value = p.sqm ?? p.areaM2 ?? "";
+      document.getElementById("prop-province").value = p.province || "Panamá Oeste";
+      document.getElementById("prop-location").value = p.location || p.zone || "";
+      document.getElementById("prop-maps-url").value = p.mapsUrl || "";
+      document.getElementById("prop-desc").value = p.descriptionEs || "";
+
+      const imgs = Array.isArray(p.images) ? p.images : [];
+      galleryItems = imgs.map(url => ({ previewUrl: url, dataUrl: url }));
+      previewSlots = [null, null, null];
+      if (Array.isArray(p.previewImages)) {
+        p.previewImages.slice(0, 3).forEach((prevUrl, sIdx) => {
+          const foundIdx = imgs.indexOf(prevUrl);
+          if (foundIdx !== -1) previewSlots[sIdx] = foundIdx;
+        });
+      }
+      renderGalleryManager();
+    };
+
+    window.togglePropertyActive = async (id, currentActive) => {
+      if (!auth.currentUser) return;
+      const nextState = !currentActive;
+      try {
+        await updateDoc(doc(db, "properties", id), {
+          active: nextState,
+          status: nextState ? "Disponible" : "Apagada",
+          updatedAt: serverTimestamp()
+        });
+        showToast(nextState ? "🟢 Publicación ENCENDIDA" : "🔴 Publicación APAGADA");
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    window.setPropertyMarketStatus = async (id, newStatus) => {
+      if (!auth.currentUser) return;
+      const isOff = newStatus === "Apagada";
+      try {
+        await updateDoc(doc(db, "properties", id), {
+          status: newStatus,
+          active: !isOff,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`Estado actualizado: ${newStatus}`);
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    window.togglePropertyFeatured = async (id, currentFeatured) => {
+      if (!auth.currentUser) return;
+      const nextFeat = !currentFeatured;
+      try {
+        await updateDoc(doc(db, "properties", id), {
+          featured: nextFeat,
+          updatedAt: serverTimestamp()
+        });
+        showToast(nextFeat ? "⭐ Destacada en portada" : "Quitada de destacadas");
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    window.deleteProperty = async (id) => {
+      if (!auth.currentUser || !confirm("¿Eliminar esta publicación?")) return;
+      try {
+        await deleteDoc(doc(db, "properties", id));
+        showToast("🗑️ Publicación eliminada");
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    function getStatusBadgeInfo(p) {
+      const st = p.status || (p.active === false ? "Apagada" : "Disponible");
+      if (st === "Vendida") return { label: "✓ VENDIDA", cls: "tag-vendida" };
+      if (st === "Alquilada") return { label: "🔑 ALQUILADA", cls: "tag-alquilada" };
+      if (st === "En trámite") return { label: "⏳ EN TRÁMITE", cls: "tag-tramite" };
+      if (st === "Apagada" || p.active === false) return { label: "○ APAGADA", cls: "tag-off" };
+      return { label: "● DISPONIBLE", cls: "tag-on" };
+    }
+
+    function formatPropertyPriceDisplay(p) {
+      const op = String(p.operation || p.objective || "").toUpperCase();
+      if (op === "VENTA Y ALQUILER" && (p.salePrice || p.rentPrice)) {
+        const s = Number(p.salePrice || p.price || 0).toLocaleString("en-US");
+        const r = Number(p.rentPrice || 0).toLocaleString("en-US");
+        return `Venta: $${s} · Alquiler: $${r}/mes`;
+      }
+      return "$" + Number(p.price || 0).toLocaleString("en-US");
+    }
+
+    window.renderPropertiesGrid = () => {
+      const search = document.getElementById("filter-prop-search").value.toLowerCase();
+      const catFilter = document.getElementById("filter-prop-category").value;
+      const stateFilter = document.getElementById("filter-prop-state").value;
+      const grid = document.getElementById("catalog-manage-grid");
+
+      const filtered = allProperties.filter(p => {
+        const isOn = p.active !== false && p.status !== "Apagada";
+        const isFeat = Boolean(p.featured);
+        const currentStatus = p.status || (isOn ? "Disponible" : "Apagada");
+        let pCat = String(p.category || "APARTAMENTOS").toUpperCase();
+        if (pCat === "GRANJAS") pCat = "FINCAS";
+
+        if (catFilter !== "ALL" && pCat !== catFilter) return false;
+        if (stateFilter === "ON" && !isOn) return false;
+        if (stateFilter === "OFF" && isOn) return false;
+        if (stateFilter === "FEATURED" && !isFeat) return false;
+        if (["Alquilada", "Vendida", "En trámite"].includes(stateFilter) && currentStatus !== stateFilter) return false;
+
+        if (search) {
+          const hay = `${p.titleEs || ""} ${p.location || ""} ${p.zone || ""} ${p.province || ""} ${pCat}`.toLowerCase();
+          if (!hay.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:30px;">No hay publicaciones para mostrar.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const isOn = p.active !== false && p.status !== "Apagada";
+        const isFeat = Boolean(p.featured);
+        const currentStatus = p.status || (isOn ? "Disponible" : "Apagada");
+        const badge = getStatusBadgeInfo(p);
+        const cover = (p.previewImages && p.previewImages[0]) || p.coverImage || (p.images && p.images[0]) || "/img/logotipo.jpeg";
+        const locText = [p.location || p.zone, p.province].filter(Boolean).join(" · ");
+        const catText = getCategoryLabel(p.category || "APARTAMENTOS");
+        const specs = [
+          p.bedrooms != null && p.bedrooms !== "" ? `${p.bedrooms} rec.` : "",
+          p.bathrooms != null && p.bathrooms !== "" ? `${p.bathrooms} baños` : "",
+          (p.sqm || p.areaM2) ? `${p.sqm || p.areaM2} m²` : ""
+        ].filter(Boolean).join(" · ");
+
+        return `
+          <article class="prop-card ${isOn ? "" : "is-off"}">
+            <div class="prop-cover">
+              <img src="${escapeAttr(cover)}" alt="${escapeHtml(p.titleEs || "")}" loading="lazy" />
+              <span class="prop-tag-state ${badge.cls}">${badge.label}</span>
+              ${isFeat ? `<span class="prop-tag-feat">★ DESTACADA</span>` : ""}
+            </div>
+
+            <div class="prop-body">
+              <div>
+                <div style="font-size:0.74rem; font-weight:800; color:var(--gold); text-transform:uppercase;">
+                  ${escapeHtml(p.operation || p.objective || "VENTA")} · ${escapeHtml(catText)}
+                </div>
+                <h3 style="font-size:1.05rem; font-weight:800; margin:4px 0;">${escapeHtml(p.titleEs || "")}</h3>
+                ${locText ? `<p style="font-size:0.8rem; color:var(--text-muted);">📍 ${escapeHtml(locText)}</p>` : ""}
+                ${specs ? `<p style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(specs)}</p>` : ""}
+                ${p.mapsUrl ? `<p style="font-size:0.76rem; margin-top:3px;"><a href="${escapeAttr(p.mapsUrl)}" target="_blank" rel="noopener" style="color:var(--navy); font-weight:700;">🗺️ Ver en Maps ↗</a></p>` : ""}
+                <div class="tabular" style="font-size:1.15rem; font-weight:800; margin-top:6px;">
+                  ${escapeHtml(formatPropertyPriceDisplay(p))}
+                </div>
+
+                <div class="prop-status-row">
+                  <label for="status-sel-${escapeAttr(p.id)}">Estado comercial</label>
+                  <select id="status-sel-${escapeAttr(p.id)}" class="form-control" style="padding:7px 10px; font-size:0.8rem;" onchange="setPropertyMarketStatus('${escapeAttr(p.id)}', this.value)">
+                    ${["Disponible", "En trámite", "Alquilada", "Vendida", "Apagada"].map(st =>
+                      `<option value="${st}" ${currentStatus === st ? "selected" : ""}>${st}</option>`
+                    ).join("")}
+                  </select>
+                </div>
+              </div>
+
+              <div class="prop-controls">
+                <button class="btn ${isOn ? "btn-outline" : "btn-success"} btn-sm" onclick="togglePropertyActive('${escapeAttr(p.id)}', ${isOn})">
+                  ${isOn ? "⏻ Apagar" : "⏻ Encender"}
+                </button>
+                <button class="btn ${isFeat ? "btn-gold" : "btn-outline"} btn-sm" onclick="togglePropertyFeatured('${escapeAttr(p.id)}', ${isFeat})">
+                  ${isFeat ? "★ Destacada" : "☆ Destacar"}
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="editProperty('${escapeAttr(p.id)}')">✏️ Editar</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteProperty('${escapeAttr(p.id)}')">🗑️ Eliminar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    window.updateAppointmentRecord = async (id, sourceCol, patch) => {
+      if (!auth.currentUser) return;
+      try {
+        await updateDoc(doc(db, sourceCol || "appointments", id), {
+          ...patch,
+          updatedAt: serverTimestamp()
+        });
+        showToast("✅ Cita actualizada");
+      } catch (err) {
+        showToast("❌ Error: " + err.message);
+      }
+    };
+
+    window.saveModalAppointment = async (id, sourceCol) => {
+      const dateVal = document.getElementById("modal-apt-date")?.value || "";
+      const timeVal = document.getElementById("modal-apt-time")?.value || "";
+      const statusVal = document.getElementById("modal-apt-status")?.value || "Agendada";
+      const notesVal = document.getElementById("modal-apt-notes")?.value || "";
+      await updateAppointmentRecord(id, sourceCol, {
+        appointmentDate: dateVal,
+        appointmentTime: timeVal,
+        status: statusVal,
+        notes: notesVal
+      });
+      closeDetailModal();
+    };
+
+    window.deleteAppointmentRecord = async (id, sourceCol) => {
+      if (!auth.currentUser || !confirm("¿Eliminar esta cita?")) return;
+      try {
+        await deleteDoc(doc(db, sourceCol || "appointments", id));
+        closeDetailModal();
+        showToast("🗑️ Cita eliminada");
+      } catch (err) {
+        showToast("❌ Error: " + err.message);
+      }
+    };
+
+    window.openAppointmentDetailModal = (id) => {
+      const a = currentAppointmentsList.find(item => item.id === id);
+      if (!a) return;
+
+      const phoneClean = (a.phone || "").replace(/\D/g, "");
+      const waUrl = phoneClean
+        ? `https://wa.me/${phoneClean}?text=${encodeURIComponent(`Hola ${a.clientName}, te confirmamos tu cita de BUYANDRENT24${a.appointmentDate ? ` para el ${a.appointmentDate}` : ""}${a.appointmentTime ? ` a las ${a.appointmentTime}` : ""}.`)}`
+        : "";
+
+      document.getElementById("detail-modal-body").innerHTML = `
+        <div style="margin-bottom:14px;">
+          <div style="font-size:1.08rem; font-weight:800;">${escapeHtml(a.clientName)}</div>
+          <div style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+            ${escapeHtml(a.phone || "Sin teléfono")} ${a.email ? `· ${escapeHtml(a.email)}` : ""}
+          </div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--navy); margin-top:8px;">
+            Motivo: ${escapeHtml(a.subject)}
+          </div>
+        </div>
+
+        <div class="form-grid-2 form-group">
+          <div>
+            <label for="modal-apt-date">Fecha de la cita</label>
+            <input type="date" id="modal-apt-date" class="form-control" value="${escapeAttr(a.appointmentDate)}" />
+          </div>
+          <div>
+            <label for="modal-apt-time">Hora de la cita</label>
+            <input type="time" id="modal-apt-time" class="form-control" value="${escapeAttr(a.appointmentTime)}" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-apt-status">Estado de la cita</label>
+          <select id="modal-apt-status" class="form-control">
+            ${["Pendiente", "Aceptada", "Agendada", "Completada", "Cancelada"].map(st =>
+              `<option value="${st}" ${a.status === st ? "selected" : ""}>${st}</option>`
+            ).join("")}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="modal-apt-notes">Notas / Detalles</label>
+          <textarea id="modal-apt-notes" class="form-control" rows="3">${escapeHtml(a.notes)}</textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:16px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-success btn-sm" onclick="document.getElementById('modal-apt-status').value='Aceptada'; saveModalAppointment('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}')">✓ Aceptar</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="document.getElementById('modal-apt-status').value='Agendada'; saveModalAppointment('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}')">📅 Agendar</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveModalAppointment('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}')">💾 Guardar Cambios</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            ${waUrl ? `<a href="${waUrl}" target="_blank" class="btn btn-outline btn-sm">WhatsApp ↗</a>` : ""}
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteAppointmentRecord('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}')">Eliminar</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("detail-modal").classList.add("open");
+    };
+
+    window.closeDetailModal = () => {
+      document.getElementById("detail-modal").classList.remove("open");
+    };
+
+    function renderAppointmentsFloatingCards() {
+      const statusFilter = document.getElementById("filter-appt-status")?.value || "ALL";
+      const grid = document.getElementById("appointments-floating-grid");
+      const filtered = currentAppointmentsList.filter(a => statusFilter === "ALL" || a.status === statusFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="text-align:center; color:var(--text-muted); grid-column:1/-1; padding:24px;">No hay citas para mostrar.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(a => {
+        const badgeCls = ["Pendiente", "Nueva"].includes(a.status) ? "kpi-pill gold" : "kpi-pill";
+        const dateLabel = [a.appointmentDate, a.appointmentTime].filter(Boolean).join(" · ") || "Sin fecha asignada";
+        return `
+          <article class="floating-appt-card">
+            <div>
+              <div class="floating-appt-top">
+                <div>
+                  <strong style="font-size:1rem;">${escapeHtml(a.clientName)}</strong>
+                  <div style="font-size:0.84rem; font-weight:700; color:var(--navy); margin-top:2px;">${escapeHtml(a.subject)}</div>
+                </div>
+                <span class="${badgeCls}">${escapeHtml(a.status)}</span>
+              </div>
+
+              <div class="floating-appt-meta" style="margin-top:10px;">
+                <span>🗓️ <strong>Cita:</strong> ${escapeHtml(dateLabel)}</span>
+                <span>📞 ${escapeHtml(a.phone || "Sin teléfono")} ${a.email ? `· ${escapeHtml(a.email)}` : ""}</span>
+              </div>
+            </div>
+
+            <div class="floating-appt-actions">
+              <button type="button" class="btn btn-gold btn-sm" onclick="openAppointmentDetailModal('${escapeAttr(a.id)}')">👁️ Ver detalles</button>
+              <button type="button" class="btn btn-success btn-xs" onclick="updateAppointmentRecord('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}', { status: 'Aceptada' })">✓ Aceptar</button>
+              <button type="button" class="btn btn-outline btn-xs" onclick="updateAppointmentRecord('${escapeAttr(a.id)}', '${escapeAttr(a.sourceCol)}', { status: 'Agendada' })">📅 Agendar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.toggleCalendarDrawer = () => {
+      const drawer = document.getElementById("calendar-drawer");
+      const isOpen = drawer.classList.toggle("open");
+      if (isOpen) renderCalendarMonth();
+    };
+
+    window.changeCalendarMonth = (delta) => {
+      calMonth += delta;
+      if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+      if (calMonth > 11) { calMonth = 0; calYear += 1; }
+      renderCalendarMonth();
+    };
+
+    window.selectCalendarDay = (isoDate) => {
+      selectedCalDate = isoDate;
+      renderCalendarMonth();
+    };
+
+    function renderCalendarMonth() {
+      const monthNames = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+      document.getElementById("calendar-month-label").textContent = `${monthNames[calMonth]} ${calYear}`;
+      document.getElementById("calendar-selected-label").textContent = `Citas del día: ${selectedCalDate}`;
+
+      const firstDay = new Date(calYear, calMonth, 1);
+      let startOffset = firstDay.getDay() - 1;
+      if (startOffset < 0) startOffset = 6;
+      const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+      const countsByDate = new Map();
+      currentAppointmentsList.forEach(a => {
+        if (a.appointmentDate) {
+          countsByDate.set(a.appointmentDate, (countsByDate.get(a.appointmentDate) || 0) + 1);
+        }
+      });
+
+      let html = "";
+      for (let i = 0; i < startOffset; i++) {
+        html += `<div class="cal-day-btn empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(calMonth + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        const iso = `${calYear}-${mm}-${dd}`;
+        const count = countsByDate.get(iso) || 0;
+        const isSel = iso === selectedCalDate;
+
+        html += `
+          <button type="button" class="cal-day-btn ${isSel ? "selected" : ""}" onclick="selectCalendarDay('${iso}')">
+            <span class="cal-day-num">${d}</span>
+            ${count ? `<span class="cal-day-dot">${count} cita(s)</span>` : `<span></span>`}
+          </button>
+        `;
+      }
+
+      document.getElementById("calendar-days-grid").innerHTML = html;
+
+      const dayAppts = currentAppointmentsList.filter(a => a.appointmentDate === selectedCalDate);
+      const evBox = document.getElementById("calendar-day-events");
+      if (!dayAppts.length) {
+        evBox.innerHTML = `<p style="font-size:0.82rem; color:var(--text-muted);">No hay citas programadas para el ${escapeHtml(selectedCalDate)}.</p>`;
+        return;
+      }
+
+      evBox.innerHTML = dayAppts.map(a => `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--bg-surface); border:1px solid var(--border); padding:10px 12px; border-radius:12px; flex-wrap:wrap;">
+          <div>
+            <strong>${escapeHtml(a.clientName)}</strong> · <span style="font-size:0.8rem; color:var(--gold); font-weight:700;">${escapeHtml(a.appointmentTime || "Hora por definir")}</span>
+            <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(a.subject)}</div>
+          </div>
+          <button type="button" class="btn btn-gold btn-xs" onclick="openAppointmentDetailModal('${escapeAttr(a.id)}')">👁️ Ver detalles</button>
+        </div>
+      `).join("");
+    }
+
+    function buildClientsDirectoryList() {
+      const map = new Map();
+
+      const addRecord = (firstName, lastName, email, whatsapp, topic, ms) => {
+        const f = String(firstName || "").trim();
+        const l = String(lastName || "").trim();
+        const e = String(email || "").trim();
+        const w = String(whatsapp || "").trim();
+        const key = w.replace(/\D/g, "") || e.toLowerCase() || `${f} ${l}`.toLowerCase();
+        if (!key) return;
+
+        if (!map.has(key)) {
+          map.set(key, {
+            firstName: f || "-",
+            lastName: l || "-",
+            email: e || "-",
+            whatsapp: w || "-",
+            notes: new Set(topic ? [topic] : []),
+            lastMs: ms || 0
+          });
+        } else {
+          const ex = map.get(key);
+          if (ex.firstName === "-" && f) ex.firstName = f;
+          if (ex.lastName === "-" && l) ex.lastName = l;
+          if (ex.email === "-" && e) ex.email = e;
+          if (ex.whatsapp === "-" && w) ex.whatsapp = w;
+          if (topic) ex.notes.add(topic);
+          if ((ms || 0) > ex.lastMs) ex.lastMs = ms || 0;
+        }
+      };
+
+      allClients.forEach(c => {
+        const ms = c.createdAt?.toDate ? c.createdAt.toDate().getTime() : 0;
+        addRecord(c.firstName, c.lastName, c.email, c.whatsapp, c.notes, ms);
+      });
+
+      allInquiries.forEach(item => {
+        const sp = splitFullName(item.name || item.clientName || "");
+        const ms = item.createdAt?.toDate ? item.createdAt.toDate().getTime() : 0;
+        addRecord(item.firstName || sp.firstName, item.lastName || sp.lastName, item.email, item.whatsapp || item.phone, item.propertyTitle || item.subject || item.message, ms);
+      });
+
+      allAppointments.forEach(a => {
+        const sp = splitFullName(a.clientName || a.name || "");
+        const ms = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+        addRecord(a.firstName || sp.firstName, a.lastName || sp.lastName, a.email, a.whatsapp || a.phone, a.subject || a.notes, ms);
+      });
+
+      allProposals.forEach(p => {
+        const ms = p.createdAt?.toDate ? p.createdAt.toDate().getTime() : 0;
+        addRecord(p.clientFirstName, p.clientLastName, p.clientEmail, p.clientWhatsapp, p.propertyTitle || p.operation, ms);
+      });
+
+      return Array.from(map.values()).sort((a, b) => b.lastMs - a.lastMs);
+    }
+
+    window.exportClientsCsv = () => {
+      const list = buildClientsDirectoryList();
+      if (!list.length) {
+        showToast("⚠️ No hay clientes para exportar.");
+        return;
+      }
+      const headers = ["Nombre", "Apellido", "Correo electronico", "WhatsApp", "Interes / Notas"];
+      const rows = list.map(c => [
+        c.firstName,
+        c.lastName,
+        c.email,
+        c.whatsapp,
+        Array.from(c.notes).join(" | ")
+      ].map(val => `"${String(val || "").replace(/"/g, '""')}"`).join(","));
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `clientes_buyandrent24_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📥 Historial de clientes exportado en CSV");
+    };
+
+    window.renderClientHistory = () => {
+      const search = (document.getElementById("filter-client-search")?.value || "").toLowerCase().trim();
+      const tbody = document.getElementById("clients-history-tbody");
+
+      const list = buildClientsDirectoryList().filter(c => {
+        if (!search) return true;
+        const hay = `${c.firstName} ${c.lastName} ${c.email} ${c.whatsapp} ${Array.from(c.notes).join(" ")}`.toLowerCase();
+        return hay.includes(search);
+      });
+
+      document.getElementById("badge-clients").textContent = list.length;
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--text-muted);">No hay clientes registrados en el historial.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(c => {
+        const phoneClean = (c.whatsapp || "").replace(/\D/g, "");
+        const waUrl = phoneClean ? `https://wa.me/${phoneClean}?text=${encodeURIComponent(`Hola ${c.firstName}, te contactamos de BUYANDRENT24.`)}` : "";
+        const notesStr = Array.from(c.notes).join(" · ") || "-";
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.firstName)}</strong></td>
+            <td><strong>${escapeHtml(c.lastName)}</strong></td>
+            <td>${escapeHtml(c.email)}</td>
+            <td class="tabular">${escapeHtml(c.whatsapp)}</td>
+            <td style="max-width:260px; font-size:0.8rem; color:var(--text-muted);">${escapeHtml(notesStr)}</td>
+            <td>${waUrl ? `<a href="${waUrl}" target="_blank" class="btn btn-gold btn-xs">WhatsApp</a>` : "-"}</td>
+          </tr>
+        `;
+      }).join("");
+    };
+
+    window.updateProposalStatus = async (id, sourceCol, status) => {
+      if (!auth.currentUser) return;
+      try {
+        await updateDoc(doc(db, sourceCol || "sale_proposals", id), { status, updatedAt: serverTimestamp() });
+        showToast(`Propuesta: ${status}`);
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    window.deleteProposal = async (id, sourceCol) => {
+      if (!auth.currentUser || !confirm("¿Eliminar esta propuesta?")) return;
+      try {
+        await deleteDoc(doc(db, sourceCol || "sale_proposals", id));
+        showToast("🗑️ Propuesta eliminada");
+      } catch (err) {
+        showToast(`❌ Error: ${err.message}`);
+      }
+    };
+
+    window.openProposalImage = (id, idx) => {
+      const p = currentProposalsList.find(item => item.id === id);
+      const src = p && Array.isArray(p.images) ? p.images[idx] : null;
+      if (src) openImgModal(src);
+    };
+
+    window.renderSaleProposals = () => {
+      const statusFilter = document.getElementById("filter-proposal-status")?.value || "ALL";
+      const container = document.getElementById("proposals-list");
+
+      const filtered = currentProposalsList.filter(p => statusFilter === "ALL" || (p.status || "Pendiente") === statusFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px;">Sin propuestas para mostrar.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const dateStr = p.createdAt?.toDate ? p.createdAt.toDate().toLocaleDateString("es-PA") : "Hoy";
+        const st = p.status || "Pendiente";
+        const fullClient = `${p.clientFirstName || ""} ${p.clientLastName || ""}`.trim();
+        const phoneClean = (p.clientWhatsapp || "").replace(/\D/g, "");
+        const waUrl = phoneClean
+          ? `https://wa.me/${phoneClean}?text=${encodeURIComponent(`Hola ${p.clientFirstName || ""}, te escribimos de BUYANDRENT24 sobre tu propuesta (${p.operation || ""}): ${p.propertyTitle || ""}.`)}`
+          : "";
+        const imgs = Array.isArray(p.images) ? p.images : [];
+
+        return `
+          <article class="proposal-card">
+            <div class="proposal-top">
+              <div>
+                <span class="kpi-pill gold">${escapeHtml(p.operation || "Propuesta")} · ${escapeHtml(getCategoryLabel(p.category))}</span>
+                <span style="font-size:0.76rem; color:var(--text-muted); margin-left:8px;">${dateStr}</span>
+                <h3 style="font-size:1.05rem; font-weight:800; margin-top:6px;">${escapeHtml(p.propertyTitle || "")}</h3>
+                <div style="font-size:0.8rem; color:var(--text-muted);">
+                  📍 ${escapeHtml([p.location, p.province].filter(Boolean).join(" · "))}
+                </div>
+              </div>
+              ${Number(p.price) > 0 ? `<div class="tabular" style="font-size:1.15rem; font-weight:800; color:var(--gold);">$${Number(p.price).toLocaleString("en-US")}</div>` : ""}
+            </div>
+
+            <div class="proposal-meta-grid">
+              <div>
+                <strong style="display:block; font-size:0.74rem; color:var(--text-muted); text-transform:uppercase;">Cliente</strong>
+                <span>${escapeHtml(fullClient || "-")}</span>
+              </div>
+              <div>
+                <strong style="display:block; font-size:0.74rem; color:var(--text-muted); text-transform:uppercase;">Correo electrónico</strong>
+                <span>${escapeHtml(p.clientEmail || "-")}</span>
+              </div>
+              <div>
+                <strong style="display:block; font-size:0.74rem; color:var(--text-muted); text-transform:uppercase;">WhatsApp</strong>
+                <span class="tabular">${escapeHtml(p.clientWhatsapp || "-")}</span>
+              </div>
+              <div>
+                <strong style="display:block; font-size:0.74rem; color:var(--text-muted); text-transform:uppercase;">Imágenes</strong>
+                <span>${imgs.length} foto(s)</span>
+              </div>
+            </div>
+
+            ${p.description ? `<p style="font-size:0.84rem; margin-bottom:8px;">${escapeHtml(p.description)}</p>` : ""}
+
+            ${imgs.length ? `
+              <div class="proposal-imgs">
+                ${imgs.map((src, i) => `<img src="${escapeAttr(src)}" alt="Foto ${i + 1}" onclick="openProposalImage('${escapeAttr(p.id)}', ${i})" />`).join("")}
+              </div>
+            ` : ""}
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border);">
+              <select class="form-control" style="width:auto; padding:6px 10px; font-size:0.78rem;" onchange="updateProposalStatus('${escapeAttr(p.id)}', '${escapeAttr(p.sourceCol || "sale_proposals")}', this.value)">
+                ${["Pendiente", "Nueva", "En revisión", "Aprobada", "Rechazada"].map(opt =>
+                  `<option value="${opt}" ${st === opt ? "selected" : ""}>${opt}</option>`
+                ).join("")}
+              </select>
+
+              <div style="display:flex; gap:6px;">
+                ${waUrl ? `<a href="${waUrl}" target="_blank" class="btn btn-gold btn-xs">WhatsApp</a>` : ""}
+                <button type="button" class="btn btn-danger btn-xs" onclick="deleteProposal('${escapeAttr(p.id)}', '${escapeAttr(p.sourceCol || "sale_proposals")}')">Eliminar</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    };
+
+    // ==================== BLOG (PUBLICAR, EDITAR, OCULTAR Y ELIMINAR) ====================
+    document.getElementById("dash-blog-img-file").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const btn = document.getElementById("dash-blog-submit-btn");
+      btn.disabled = true;
+      for (const file of files) {
+        const item = await compressImageForFirestore(file);
+        if (item) {
+          dashBlogPickedImages.push(item);
+          renderDashBlogPickedImages();
+        }
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      e.target.value = "";
+      btn.disabled = false;
+    });
+
+    window.addDashBlogImageUrl = () => {
+      const inp = document.getElementById("dash-blog-img-url");
+      const val = inp.value.trim();
+      if (!val) return;
+      dashBlogPickedImages.push({ previewUrl: val, dataUrl: val });
+      inp.value = "";
+      renderDashBlogPickedImages();
+    };
+
+    window.removeDashBlogImage = (idx) => {
+      const item = dashBlogPickedImages[idx];
+      if (item?.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(item.previewUrl);
+      dashBlogPickedImages.splice(idx, 1);
+      renderDashBlogPickedImages();
+    };
+
+    function revokeDashBlogBlobs() {
+      dashBlogPickedImages.forEach(item => {
+        if (item?.previewUrl?.startsWith("blob:")) URL.revokeObjectURL(item.previewUrl);
+      });
+    }
+
+    function renderDashBlogPickedImages() {
+      const box = document.getElementById("dash-blog-picked-imgs");
+      if (!dashBlogPickedImages.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = dashBlogPickedImages.map((item, idx) => `
+        <div class="blog-picked-item">
+          <img src="${escapeAttr(item.previewUrl)}" alt="Foto ${idx + 1}" onclick="openImgModal('${escapeAttr(item.dataUrl)}')" />
+          <button type="button" class="blog-picked-del" onclick="removeDashBlogImage(${idx})" title="Quitar">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function getPostImages(post) {
+      if (Array.isArray(post.images) && post.images.length) return post.images;
+      return post.coverImage ? [post.coverImage] : [];
+    }
+
+    window.openBlogImage = (postId, idx) => {
+      const post = allBlogPosts.find(p => p.id === postId);
+      const imgs = post ? getPostImages(post) : [];
+      if (imgs[idx]) openImgModal(imgs[idx]);
+    };
+
+    window.cancelBlogEdit = () => {
+      revokeDashBlogBlobs();
+      dashBlogPickedImages = [];
+      dashBlogEditId = null;
+      document.getElementById("dash-blog-form").reset();
+      renderDashBlogPickedImages();
+      document.getElementById("dash-blog-form-title").textContent = "Publicar en el Blog";
+      document.getElementById("dash-blog-submit-btn").textContent = "📰 Publicar Entrada";
+      document.getElementById("dash-blog-cancel-btn").style.display = "none";
+    };
+
+    window.editBlogPost = (id) => {
+      const post = allBlogPosts.find(p => p.id === id);
+      if (!post) return;
+      revokeDashBlogBlobs();
+      dashBlogEditId = id;
+      dashBlogPickedImages = getPostImages(post).map(url => ({ previewUrl: url, dataUrl: url }));
+      renderDashBlogPickedImages();
+      document.getElementById("dash-blog-title").value = post.title || "";
+      document.getElementById("dash-blog-desc").value = post.description || post.content || post.excerpt || "";
+      document.getElementById("dash-blog-author").value = post.author || "";
+      document.getElementById("dash-blog-form-title").textContent = "Editando entrada del blog";
+      document.getElementById("dash-blog-submit-btn").textContent = "💾 Guardar Cambios";
+      document.getElementById("dash-blog-cancel-btn").style.display = "inline-flex";
+      document.getElementById("dash-blog-form").scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+
+    document.getElementById("dash-blog-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) {
+        showToast("⚠️ Inicia sesión nuevamente.");
+        return;
+      }
+
+      const title = document.getElementById("dash-blog-title").value.trim();
+      const description = document.getElementById("dash-blog-desc").value.trim();
+      const author = document.getElementById("dash-blog-author").value.trim();
+      if (!title || !description) {
+        showToast("⚠️ Completa el título y la descripción de la entrada.");
+        return;
+      }
+
+      const imgs = dashBlogPickedImages.map(x => x.dataUrl).filter(Boolean);
+      const payload = {
+        title,
+        description,
+        content: description,
+        excerpt: description.slice(0, 160),
+        docType: "blog",
+        author: author || "Equipo BUYANDRENT24",
+        images: imgs,
+        coverImage: imgs[0] || "",
+        authorEmail: auth.currentUser.email || "",
+        updatedAt: serverTimestamp()
+      };
+
+      const bytes = new Blob([JSON.stringify(payload)]).size;
+      if (bytes > 900000) {
+        showToast("⚠️ Las imágenes superan el límite de tamaño. Quita alguna foto.");
+        return;
+      }
+
+      const btn = document.getElementById("dash-blog-submit-btn");
+      const isEdit = Boolean(dashBlogEditId);
+      btn.disabled = true;
+      btn.textContent = isEdit ? "Guardando..." : "Publicando...";
+
+      try {
+        if (isEdit) {
+          await updateDoc(doc(db, BLOG_COLLECTION, dashBlogEditId), payload);
+          showToast("✅ Entrada actualizada");
+        } else {
+          payload.active = true;
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, BLOG_COLLECTION), payload);
+          showToast("✅ Entrada publicada en el blog");
+        }
+        cancelBlogEdit();
+      } catch (err) {
+        showToast(`❌ Error (${err.code || "firestore"}): ${err.message}`);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isEdit ? "💾 Guardar Cambios" : "📰 Publicar Entrada";
+      }
+    });
+
+    window.toggleBlogPostActive = async (id, currentActive) => {
+      if (!auth.currentUser) {
+        showToast("⚠️ Inicia sesión nuevamente.");
+        return;
+      }
+      const next = !currentActive;
+      try {
+        await updateDoc(doc(db, BLOG_COLLECTION, id), { active: next, updatedAt: serverTimestamp() });
+        showToast(next ? "🟢 Entrada visible en el blog" : "🔴 Entrada oculta del blog");
+      } catch (err) {
+        showToast(`❌ Error (${err.code || "firestore"}): ${err.message}`);
+      }
+    };
+
+    window.deleteBlogPost = async (id) => {
+      if (!auth.currentUser) {
+        showToast("⚠️ Inicia sesión nuevamente.");
+        return;
+      }
+      if (!confirm("¿Eliminar esta publicación del blog?")) return;
+      try {
+        await deleteDoc(doc(db, BLOG_COLLECTION, id));
+        if (dashBlogEditId === id) cancelBlogEdit();
+        showToast("🗑️ Publicación eliminada");
+      } catch (err) {
+        showToast(`❌ Error (${err.code || "firestore"}): ${err.message}`);
+      }
+    };
+
+    function renderBlogPostsAdmin() {
+      const container = document.getElementById("blog-posts-admin-list");
+      if (!allBlogPosts.length) {
+        container.innerHTML = `<p style="text-align:center; color:var(--text-muted); grid-column:1/-1; padding:24px;">Sin publicaciones en el blog aún.</p>`;
+        return;
+      }
+
+      container.innerHTML = allBlogPosts.map(post => {
+        const isActive = post.active !== false;
+        const dateStr = post.createdAt?.toDate ? post.createdAt.toDate().toLocaleDateString("es-PA") : "Reciente";
+        const bodyText = post.description || post.content || post.excerpt || "";
+        const imgs = getPostImages(post);
+
+        return `
+          <article class="blog-post-admin-card ${isActive ? "" : "is-draft"}">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                ${post.category ? `<span class="blog-chip-cat">${escapeHtml(post.category)}</span>` : `<span></span>`}
+                <span class="blog-status-pill ${isActive ? "bsp-on" : "bsp-off"}">${isActive ? "● VISIBLE" : "○ OCULTA"}</span>
+              </div>
+              <span style="font-size:0.75rem; color:var(--text-muted); display:block; margin-top:6px;">${escapeHtml(dateStr)}</span>
+              <h3 style="font-size:1rem; font-weight:800; margin-top:4px;">${escapeHtml(post.title || "")}</h3>
+              ${post.author ? `<div style="font-size:0.76rem; color:var(--text-muted); margin-top:2px;">✒️ ${escapeHtml(post.author)}</div>` : ""}
+              ${bodyText ? `<p style="font-size:0.86rem; color:var(--text-muted); white-space:pre-line; margin-top:6px;">${escapeHtml(bodyText)}</p>` : ""}
+              ${imgs.length ? `
+                <div class="blog-post-imgs">
+                  ${imgs.map((src, i) => `<img src="${escapeAttr(src)}" alt="Imagen ${i + 1}" onclick="openBlogImage('${escapeAttr(post.id)}', ${i})" loading="lazy" />`).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; padding-top:10px; border-top:1px solid var(--border);">
+              <button type="button" class="btn btn-primary btn-xs" onclick="editBlogPost('${escapeAttr(post.id)}')">✏️ Editar</button>
+              <button type="button" class="btn ${isActive ? "btn-outline" : "btn-success"} btn-xs" onclick="toggleBlogPostActive('${escapeAttr(post.id)}', ${isActive})">
+                ${isActive ? "🙈 Ocultar" : "👁️ Publicar"}
+              </button>
+              <button type="button" class="btn btn-danger btn-xs" onclick="deleteBlogPost('${escapeAttr(post.id)}')">🗑️ Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ==================== USUARIOS ====================
+    document.getElementById("create-user-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      const fullName = document.getElementById("new-user-name").value.trim();
+      const email = document.getElementById("new-user-email").value.trim();
+      const password = document.getElementById("new-user-pass").value;
+      const role = document.getElementById("new-user-role").value;
+      const btn = document.getElementById("create-user-btn");
+
+      btn.disabled = true;
+      btn.textContent = "Creando...";
+      const secApp = initializeApp(firebaseConfig, "SecCreator-" + Date.now());
+      const secAuth = getAuth(secApp);
+
+      try {
+        const cred = await createUserWithEmailAndPassword(secAuth, email, password);
+        await setDoc(doc(db, "admin_users", cred.user.uid), {
+          fullName,
+          email,
+          role,
+          panelScope: "dashboard_only",
+          createdAt: serverTimestamp()
+        });
+        await signOut(secAuth);
+        document.getElementById("create-user-form").reset();
+        showToast(`✅ Usuario ${fullName} creado`);
+      } catch (err) {
+        showToast("❌ Error: " + err.message);
+      } finally {
+        await deleteApp(secApp);
+        btn.disabled = false;
+        btn.textContent = "Crear Usuario";
+      }
+    });
+
+    window.deleteAdminUserDoc = async (id) => {
+      if (!auth.currentUser || !confirm("¿Quitar este usuario del panel?")) return;
+      try {
+        await deleteDoc(doc(db, "admin_users", id));
+        showToast("Usuario eliminado");
+      } catch (err) {
+        showToast("❌ Error: " + err.message);
+      }
+    };
+
+    function renderUsersTable() {
+      const tbody = document.getElementById("users-tbody");
+      if (!allUsers.length) {
+        tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Sin usuarios registrados.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = allUsers.map(u => `
+        <tr>
+          <td><strong>${escapeHtml(u.fullName || "")}</strong></td>
+          <td>${escapeHtml(u.email || "")}</td>
+          <td><span class="kpi-pill gold">${escapeHtml(u.role || "")}</span></td>
+          <td><button class="btn btn-danger btn-xs" onclick="deleteAdminUserDoc('${escapeAttr(u.id)}')">Quitar</button></td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("change-password-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const user = auth.currentUser;
+      if (!user || !user.email) return;
+
+      const currentPass = document.getElementById("current-pass-input").value;
+      const newPass = document.getElementById("new-pass-input").value;
+      const confirmPass = document.getElementById("confirm-new-pass-input").value;
+
+      if (newPass !== confirmPass) {
+        showToast("⚠️ La nueva contraseña y su confirmación no coinciden.");
+        return;
+      }
+
+      const btn = document.getElementById("change-pass-btn");
+      btn.disabled = true;
+      btn.textContent = "Actualizando...";
+
+      try {
+        const credential = EmailAuthProvider.credential(user.email, currentPass);
+        await reauthenticateWithCredential(user, credential);
+        await updatePassword(user, newPass);
+        document.getElementById("change-password-form").reset();
+        showToast("🔒 Contraseña actualizada correctamente");
+      } catch (_) {
+        showToast("❌ Contraseña actual incorrecta o no se pudo actualizar.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔒 Actualizar Contraseña";
+      }
+    });
+
+    async function loadSettings() {
+      if (!auth.currentUser) return;
+      try {
+        const snap = await getDoc(doc(db, "site_settings", "general"));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.whatsapp1) document.getElementById("set-wa-1").value = d.whatsapp1;
+          if (d.whatsapp2) document.getElementById("set-wa-2").value = d.whatsapp2;
+          if (d.email) document.getElementById("set-email").value = d.email;
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth.currentUser) return;
+      try {
+        await setDoc(doc(db, "site_settings", "general"), {
+          whatsapp1: document.getElementById("set-wa-1").value.trim(),
+          whatsapp2: document.getElementById("set-wa-2").value.trim(),
+          email: document.getElementById("set-email").value.trim() || "info@buyandrent24.com",
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("✅ Configuración guardada");
+      } catch (err) {
+        showToast("❌ Error: " + err.message);
+      }
+    });
+
+    window.toggleWipeBtn = () => {
+      const phraseOk = document.getElementById("confirm-wipe-input").value.trim() === "LIMPIAR TODO";
+      const passOk = document.getElementById("wipe-admin-password").value.length >= 6;
+      const isAdmin = currentRole.toLowerCase() === "administrador";
+      document.getElementById("wipe-db-btn").disabled = !(isAdmin && phraseOk && passOk);
+    };
+
+    window.wipeDatabase = async () => {
+      if (currentRole.toLowerCase() !== "administrador") {
+        showToast("⛔ Solo los usuarios con rol Administrador pueden limpiar la base de datos.");
+        return;
+      }
+      const user = auth.currentUser;
+      const adminPass = document.getElementById("wipe-admin-password").value;
+      if (!user || !user.email || !adminPass) return;
+
+      if (!confirm("¿Borrar TODAS las publicaciones, citas, clientes, propuestas, entradas del blog y sesiones?")) return;
+
+      const btn = document.getElementById("wipe-db-btn");
+      btn.disabled = true;
+      btn.textContent = "Verificando y limpiando...";
+
+      try {
+        const credential = EmailAuthProvider.credential(user.email, adminPass);
+        await reauthenticateWithCredential(user, credential);
+
+        for (const colName of ["properties", "inquiries", "appointments", "clients", "sale_proposals", "visitor_sessions", "blog_posts"]) {
+          const snap = await getDocs(collection(db, colName));
+          for (const d of snap.docs) {
+            await deleteDoc(doc(db, colName, d.id));
+          }
+        }
+        document.getElementById("confirm-wipe-input").value = "";
+        document.getElementById("wipe-admin-password").value = "";
+        showToast("✨ Base de datos reiniciada");
+      } catch (_) {
+        showToast("❌ Contraseña de administrador incorrecta o error al limpiar.");
+      } finally {
+        btn.textContent = "🗑️ Vaciar Base de Datos";
+        toggleWipeBtn();
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    toggleDualPriceFields();
+    renderGalleryManager();
+  </script>
+</body>
+</html>

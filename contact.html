@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="seo-title">Publicar Propiedad | BUYANDRENT24 – Bienes Raíces en Panamá</title>
+  <meta name="description" id="seo-desc" content="Publica los datos y fotos de tu vivienda o propiedad en venta o alquiler en Panamá con BUYANDRENT24 (+15 años de experiencia)." />
+  <meta name="keywords" content="publicar propiedad panama, vender vivienda panama, alquilar vivienda panama, bienes raices panama, info@buyandrent24.com" />
+  <meta property="og:title" content="Publicar Propiedad | BUYANDRENT24 Panamá" />
+  <meta property="og:description" content="Más de 15 años de experiencia en bienes raíces en todo Panamá: envía los detalles y galería de fotos de tu propiedad en venta o alquiler." />
+  <meta property="og:image" content="/img/logotipo.jpeg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="/img/logotipo.jpeg" type="image/jpeg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3YF8WQ5N8V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3YF8WQ5N8V');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "RealEstateAgent",
+    "name": "BUYANDRENT24",
+    "image": "/img/logotipo.jpeg",
+    "email": "info@buyandrent24.com",
+    "telephone": "+50765955195",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "The Village Beach Residence, San Carlos",
+      "addressRegion": "Panamá Oeste",
+      "addressCountry": "PA"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --blanco: #FFFFFF;
+      --gris-suave: #F6F7F9;
+      --borde: #E5E7EB;
+      --azul: #14213D;
+      --azul-hover: #1E315C;
+      --amarillo: #FCA311;
+      --amarillo-hover: #E59208;
+      --wa-verde: #25D366;
+      --texto: #111827;
+      --texto-sec: #6B7280;
+      --radio: 16px;
+      --sombra: 0 10px 30px rgba(20, 33, 61, 0.06);
+      --sombra-lg: 0 22px 50px rgba(20, 33, 61, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--blanco);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: -0.01em;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--azul);
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--amarillo);
+    }
+
+    .brand-name { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand-sub { display: block; font-size: 0.64rem; font-weight: 700; color: var(--amarillo); letter-spacing: 0.14em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover, .nav-links a.active { color: var(--amarillo); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--borde);
+      border-radius: 9px;
+      overflow: hidden;
+      background: var(--gris-suave);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--texto-sec);
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .lang-btn.active {
+      background: var(--azul);
+      color: var(--blanco);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary { background: var(--azul); color: var(--blanco); }
+    .btn-primary:hover { background: var(--azul-hover); transform: translateY(-1px); }
+
+    .btn-gold { background: var(--amarillo); color: var(--azul); }
+    .btn-gold:hover { background: var(--amarillo-hover); transform: translateY(-1px); }
+
+    .btn-outline { background: var(--blanco); color: var(--azul); border-color: var(--borde); }
+    .btn-outline:hover { border-color: var(--azul); }
+
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .menu-toggle {
+      display: none;
+      background: var(--gris-suave);
+      border: 1px solid var(--borde);
+      color: var(--azul);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    /* ================= BANNER SUPERIOR ================= */
+    .page-banner {
+      background: linear-gradient(125deg, var(--azul) 0%, #0D1629 100%);
+      color: var(--blanco);
+      padding: 52px 0 64px;
+    }
+
+    .page-banner span {
+      display: inline-block;
+      background: rgba(252, 163, 17, 0.16);
+      color: var(--amarillo);
+      border: 1px solid rgba(252, 163, 17, 0.35);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .page-banner h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); line-height: 1.08; margin-bottom: 8px; }
+    .page-banner p { color: rgba(255, 255, 255, 0.84); max-width: 720px; font-size: 0.96rem; }
+
+    /* ================= SECCIÓN PRINCIPAL ================= */
+    .contact-section {
+      padding: 44px 0 78px;
+    }
+
+    .auth-gate-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #FFFBEB;
+      border: 1.5px solid var(--amarillo);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--sombra);
+    }
+
+    .auth-gate-banner.authenticated {
+      background: #F0FDF4;
+      border-color: #86EFAC;
+    }
+
+    .auth-gate-text h3 {
+      font-size: 1.45rem;
+      color: var(--azul);
+      margin-bottom: 3px;
+    }
+
+    .auth-gate-text p {
+      font-size: 0.88rem;
+      color: var(--texto-sec);
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--sombra);
+    }
+
+    .form-locked-overlay {
+      background: var(--gris-suave);
+      border: 1.5px dashed var(--borde);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .form-locked-overlay p {
+      font-size: 0.9rem;
+      color: var(--azul);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .form-card h2 {
+      font-size: 2rem;
+      color: var(--azul);
+      line-height: 1.12;
+      margin-bottom: 6px;
+    }
+
+    .form-card .sub {
+      color: var(--texto-sec);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--azul);
+      margin-bottom: 6px;
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--gris-suave);
+      color: var(--texto);
+    }
+
+    .input-control:focus {
+      outline: none;
+      border-color: var(--amarillo);
+      background: var(--blanco);
+    }
+
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      background: var(--gris-suave);
+      height: 82px;
+    }
+
+    .gallery-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .remove-photo-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(20, 33, 61, 0.88);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .remove-photo-btn:hover {
+      background: #DC2626;
+      transform: scale(1.06);
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ================= TARJETA LATERAL DE INFORMACIÓN ================= */
+    .info-card {
+      background: var(--gris-suave);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--sombra);
+    }
+
+    .info-card h3 {
+      font-size: 1.7rem;
+      color: var(--azul);
+      margin-bottom: 14px;
+    }
+
+    .info-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .info-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--texto-sec);
+      margin-bottom: 3px;
+    }
+
+    .info-item span, .info-item a {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--azul);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .info-item a:hover { color: var(--amarillo-hover); text-decoration: underline; }
+
+    /* ================= BOTÓN FLOTANTE ÚNICO DE WHATSAPP ================= */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--wa-verde);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.42);
+      z-index: 400;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-float:hover { transform: scale(1.07); }
+    .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+    /* ================= AVISO DE COOKIES ================= */
+    .cookie-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 22, 41, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 800;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .cookie-overlay.show { display: flex; }
+
+    .cookie-card {
+      background: var(--blanco);
+      border: 1.5px solid var(--amarillo);
+      border-radius: 20px;
+      padding: 24px;
+      max-width: 680px;
+      width: 100%;
+      box-shadow: var(--sombra-lg);
+    }
+
+    .cookie-card h3 { font-size: 1.65rem; color: var(--azul); margin-bottom: 8px; }
+    .cookie-card p { font-size: 0.9rem; color: var(--texto-sec); margin-bottom: 18px; }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background: var(--azul);
+      color: var(--blanco);
+      padding: 40px 0;
+      border-top: 3px solid var(--amarillo);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .footer-subtle-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      opacity: 0.72;
+      border: 1px solid rgba(252, 163, 17, 0.35);
+    }
+
+    .footer-company-name { font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; color: var(--blanco); }
+    .footer-info p { color: rgba(255, 255, 255, 0.82); font-size: 0.88rem; margin-top: 3px; }
+    .footer-info a.footer-mail { color: var(--blanco); text-decoration: none; }
+    .footer-info a.footer-mail:hover { color: var(--amarillo); text-decoration: underline; }
+    .footer-account-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: var(--amarillo);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .footer-account-link:hover { text-decoration: underline; }
+
+    /* ================= RESPONSIVE TABLETS Y MÓVILES ================= */
+    @media (max-width: 1120px) {
+      .nav-right .btn-top-secondary { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .row-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 720px) {
+      .contact-section { padding: 34px 0 64px; }
+      .page-banner { padding: 40px 0 54px; }
+      .form-card { padding: 20px; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--blanco);
+        flex-direction: column;
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--borde);
+        gap: 14px;
+        box-shadow: var(--sombra);
+      }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .nav-right .btn-gold { display: none; }
+      .row-2, .row-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .brand-name { font-size: 1.08rem; }
+      .wa-float { right: 16px; bottom: 16px; width: 52px; height: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <img src="/img/logotipo.jpeg" alt="BUYANDRENT24" onerror="this.style.display='none'" />
+        <div>
+          <span class="brand-name">BUYANDRENT24</span>
+          <span class="brand-sub" data-i18n="brandSub">Panamá Real Estate</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html" data-i18n="navHome" onclick="closeNav()">Inicio</a>
+        <a href="somos.html" data-i18n="navAbout" onclick="closeNav()">Conócenos</a>
+        <a href="catalog.html" data-i18n="navCatalog" onclick="closeNav()">Propiedades</a>
+        <a href="contact.html" class="active" data-i18n="navContact" onclick="closeNav()">Contacto</a>
+        <a href="myaccount.html" data-i18n="navAccount" onclick="closeNav()">Mi Cuenta</a>
+        <a href="blog.html" data-i18n="navBlog" onclick="closeNav()">Blog</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn active" id="btn-lang-es" onclick="setLanguage('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setLanguage('en')">EN</button>
+        </div>
+        <a href="myaccount.html" class="btn btn-outline btn-sm btn-top-secondary" data-i18n="navAccount">Mi Cuenta</a>
+        <a href="blog.html" class="btn btn-outline btn-sm btn-top-secondary" data-i18n="navBlog">Blog</a>
+        <a href="catalog.html" class="btn btn-gold btn-sm" data-i18n="ctaCatalog">Ver Catálogo</a>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Menú">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER ==================== -->
+  <section class="page-banner">
+    <div class="container">
+      <span data-i18n="bannerTag">BUYANDRENT24 · +15 Años en Panamá</span>
+      <h1 data-i18n="bannerTitle">Publicar Vivienda o Propiedad</h1>
+      <p data-i18n="bannerSub">Más de 15 años de experiencia en bienes raíces en todo Panamá. Completa los datos y la galería de fotos de tu propiedad en venta o alquiler para crear su publicación.</p>
+    </div>
+  </section>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <section class="contact-section">
+    <div class="container">
+      <!-- AVISO DE REGISTRO / CUENTA REQUERIDA -->
+      <div class="auth-gate-banner" id="auth-gate-banner">
+        <div class="auth-gate-text">
+          <h3 id="auth-gate-title">🔐 Registro o inicio de sesión requerido</h3>
+          <p id="auth-gate-desc">Para poder llenar y enviar el formulario de publicación de vivienda, debes registrarte o iniciar sesión en <strong>Mi Cuenta</strong>.</p>
+        </div>
+        <a href="myaccount.html" id="auth-gate-btn" class="btn btn-gold">Ir a Mi Cuenta (Registrarse / Entrar) →</a>
+      </div>
+
+      <div class="contact-layout">
+        <div>
+          <!-- FORMULARIO PARA CREAR PUBLICACIÓN DE VIVIENDA / PROPIEDAD -->
+          <div class="form-card" id="panel-propiedad">
+            <h2 data-i18n="propFormTitle">Datos de la Vivienda o Propiedad</h2>
+            <p class="sub" data-i18n="propFormSub">Completa la información de tu propiedad en venta o alquiler en Panamá.</p>
+
+            <div class="form-locked-overlay" id="lock-notice-propiedad">
+              <p id="lock-notice-text">Debes registrarte o iniciar sesión en Mi Cuenta para poder llenar y enviar este formulario.</p>
+              <a href="myaccount.html" class="btn btn-primary btn-sm" id="lock-notice-btn">Registrarse o Iniciar Sesión en Mi Cuenta</a>
+            </div>
+
+            <form id="property-submission-form">
+              <div class="row-2">
+                <div class="form-group">
+                  <label for="pr-name" data-i18n="lblFullName">Nombre completo *</label>
+                  <input type="text" id="pr-name" class="input-control gated-input" required disabled />
+                </div>
+                <div class="form-group">
+                  <label for="pr-email" data-i18n="lblEmail">Correo electrónico *</label>
+                  <input type="email" id="pr-email" class="input-control gated-input" placeholder="nombre@correo.com" required disabled />
+                </div>
+              </div>
+
+              <div class="row-3">
+                <div class="form-group">
+                  <label for="pr-whatsapp" data-i18n="lblWhatsapp">Número de WhatsApp *</label>
+                  <input type="tel" id="pr-whatsapp" class="input-control gated-input" placeholder="+507 6000-0000" required disabled />
+                </div>
+                <div class="form-group">
+                  <label for="pr-province" data-i18n="lblProvince">Provincia *</label>
+                  <select id="pr-province" class="input-control gated-input" required disabled>
+                    <option value="Panamá Oeste">Panamá Oeste</option>
+                    <option value="Panamá">Panamá</option>
+                    <option value="Coclé">Coclé</option>
+                    <option value="Colón">Colón</option>
+                    <option value="Chiriquí">Chiriquí</option>
+                    <option value="Los Santos">Los Santos</option>
+                    <option value="Herrera">Herrera</option>
+                    <option value="Veraguas">Veraguas</option>
+                    <option value="Bocas del Toro">Bocas del Toro</option>
+                    <option value="Darién">Darién</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pr-location" data-i18n="lblLocation">Ubicación *</label>
+                  <input type="text" id="pr-location" class="input-control gated-input" placeholder="Sector, urbanización, PH o zona" required disabled />
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="form-group">
+                  <label for="pr-operation" data-i18n="lblOperation">Venta o alquiler *</label>
+                  <select id="pr-operation" class="input-control gated-input" required disabled>
+                    <option value="Venta" data-i18n="opSale">Venta</option>
+                    <option value="Alquiler" data-i18n="opRent">Alquiler</option>
+                    <option value="Venta y Alquiler" data-i18n="opSaleRent">Venta y Alquiler</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="pr-category" data-i18n="lblCategory">Categoría *</label>
+                  <select id="pr-category" class="input-control gated-input" required disabled onchange="toggleLandAreaField()">
+                    <option value="Casa" data-i18n="catHouse">Casa</option>
+                    <option value="Apartamento" data-i18n="catApt">Apartamento</option>
+                    <option value="Terreno" data-i18n="catLand">Terreno</option>
+                    <option value="Finca" data-i18n="catFarm">Finca</option>
+                    <option value="Proyecto" data-i18n="catProject">Proyecto</option>
+                    <option value="Local / Comercial" data-i18n="catCommercial">Local / Comercial</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="form-group">
+                  <label for="pr-area" data-i18n="lblArea">M² de la propiedad *</label>
+                  <input type="number" id="pr-area" class="input-control tabular gated-input" min="1" step="0.01" placeholder="Ej. 145" required disabled />
+                </div>
+                <div class="form-group" id="land-area-group">
+                  <label for="pr-land-area" data-i18n="lblLandArea">M² del terreno (Casa) *</label>
+                  <input type="number" id="pr-land-area" class="input-control tabular gated-input" min="1" step="0.01" placeholder="Ej. 350" required disabled />
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="form-group">
+                  <label for="pr-bedrooms" data-i18n="lblBedrooms">Número de recámaras *</label>
+                  <input type="number" id="pr-bedrooms" class="input-control tabular gated-input" min="0" placeholder="Ej. 3" required disabled />
+                </div>
+                <div class="form-group">
+                  <label for="pr-bathrooms" data-i18n="lblBathrooms">Número de baños *</label>
+                  <input type="number" id="pr-bathrooms" class="input-control tabular gated-input" min="0" step="0.5" placeholder="Ej. 2.5" required disabled />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="pr-gallery" data-i18n="lblGallery">Galería de fotos</label>
+                <input type="file" id="pr-gallery" class="input-control gated-input" accept="image/*" multiple disabled />
+                <div id="pr-gallery-preview" class="gallery-preview"></div>
+              </div>
+
+              <button type="submit" id="pr-submit" class="btn btn-primary btn-block gated-input" disabled data-i18n="btnSendProp">
+                Enviar Información de Propiedad
+              </button>
+              <div id="pr-feedback" class="feedback-msg"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TARJETA LATERAL DE INFORMACIÓN -->
+        <aside class="info-card">
+          <h3 data-i18n="directInfoTitle">Atención Directa</h3>
+
+          <div class="info-item">
+            <strong data-i18n="footerLocLbl">Ubicación:</strong>
+            <span>San Carlos , The Village Beach Residence , Panama Oeste</span>
+          </div>
+
+          <div class="info-item">
+            <strong data-i18n="footerPhonesLbl">Nuestros números :</strong>
+            <span>+507 6595-5195 / +507 6420-6140</span>
+          </div>
+
+          <div class="info-item">
+            <strong data-i18n="footerEmailLbl">Correo electrónico:</strong>
+            <a href="mailto:info@buyandrent24.com">info@buyandrent24.com</a>
+          </div>
+
+          <div class="info-item">
+            <strong data-i18n="waDirectLbl">WhatsApp Inmediato</strong>
+            <a id="side-wa-link" href="https://wa.me/50765955195" target="_blank" rel="noopener">
+              💬 +507 6595-5195
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <div class="footer-brand-row">
+          <img src="/img/logotipo.jpeg" alt="" class="footer-subtle-logo" onerror="this.style.display='none'" />
+          <span class="footer-company-name">BUYANDRENT24</span>
+        </div>
+        <p><strong data-i18n="footerLocLbl">Ubicación:</strong> San Carlos , The Village Beach Residence , Panama Oeste</p>
+        <p><strong data-i18n="footerPhonesLbl">Nuestros números :</strong> +507 6595-5195 / +507 6420-6140</p>
+        <p><strong data-i18n="footerEmailLbl">Correo electrónico:</strong> <a href="mailto:info@buyandrent24.com" class="footer-mail">info@buyandrent24.com</a></p>
+        <a href="myaccount.html" class="footer-account-link" data-i18n="footerAccountLink">👤 Acceder o Registrarme en Mi Cuenta →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE ÚNICO DE WHATSAPP ==================== -->
+  <a id="wa-floating-btn" href="https://wa.me/50765955195" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2C8.27 2 2 8.27 2 16c0 2.77.81 5.35 2.2 7.52L2.8 29.2l5.86-1.54A13.93 13.93 0 0 0 16 30c7.73 0 14-6.27 14-14S23.73 2 16 2zm7.92 19.86c-.34.96-1.97 1.83-2.71 1.94-.7.11-1.58.16-2.55-.15-.59-.19-1.35-.44-2.32-.86-4.08-1.76-6.74-5.88-6.95-6.15-.21-.27-1.66-2.21-1.66-4.21 0-2 1.05-2.99 1.42-3.4.37-.41.81-.51 1.08-.51.27 0 .54 0 .78.01.25.01.59-.1.92.7.34.81 1.15 2.81 1.25 3.01.1.2.17.44.03.71-.14.27-.2.44-.41.68-.2.24-.43.53-.61.71-.2.2-.41.42-.18.82.24.4 1.06 1.75 2.28 2.83 1.57 1.4 2.89 1.83 3.3 2.03.41.2.65.17.89-.1.24-.27 1.02-1.19 1.29-1.6.27-.41.54-.34.91-.2.37.14 2.36 1.11 2.76 1.31.41.2.68.31.78.48.1.17.1 1-.24 1.96z"/>
+    </svg>
+  </a>
+
+  <!-- ==================== AVISO DE COOKIES ==================== -->
+  <div class="cookie-overlay" id="cookie-overlay">
+    <div class="cookie-card">
+      <h3 data-i18n="cookieTitle">Aviso de Cookies</h3>
+      <p data-i18n="cookieDesc">
+        Utilizamos cookies técnicas y de analítica para mejorar tu experiencia de navegación y recordar tus preferencias en BUYANDRENT24. Debes aceptar las cookies para continuar usando el sitio.
+      </p>
+      <button type="button" class="btn btn-gold btn-block" onclick="acceptCookies()" data-i18n="cookieAcceptBtn">
+        Aceptar Cookies
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE SDK v13.5.0 ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      setDoc,
+      getDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import {
+      getStorage,
+      ref as storageRef,
+      uploadBytes,
+      getDownloadURL
+    } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-storage.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA7S33eOlF5BkH27bhtEn5rrQ93DnUmFbI",
+      authDomain: "buyandrent24-4f443.firebaseapp.com",
+      projectId: "buyandrent24-4f443",
+      storageBucket: "buyandrent24-4f443.firebasestorage.app",
+      messagingSenderId: "379375069269",
+      appId: "1:379375069269:web:a29748f130ea8942ef0cdc",
+      measurementId: "G-3YF8WQ5N8V"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const storage = getStorage(app);
+
+    const translations = {
+      es: {
+        seoTitle: "Publicar Propiedad | BUYANDRENT24 – Bienes Raíces en Panamá",
+        seoDesc: "Publica los datos y fotos de tu vivienda o propiedad en venta o alquiler en Panamá con BUYANDRENT24 (+15 años de experiencia).",
+        brandSub: "Panamá Real Estate",
+        navHome: "Inicio",
+        navAbout: "Conócenos",
+        navCatalog: "Propiedades",
+        navContact: "Contacto",
+        navAccount: "Mi Cuenta",
+        navBlog: "Blog",
+        ctaCatalog: "Ver Catálogo",
+        bannerTag: "BUYANDRENT24 · +15 Años en Panamá",
+        bannerTitle: "Publicar Vivienda o Propiedad",
+        bannerSub: "Más de 15 años de experiencia en bienes raíces en todo Panamá. Completa los datos y la galería de fotos de tu propiedad en venta o alquiler para crear su publicación.",
+        propFormTitle: "Datos de la Vivienda o Propiedad",
+        propFormSub: "Completa la información de tu propiedad en venta o alquiler en Panamá.",
+        lockNoticeText: "Debes registrarte o iniciar sesión en Mi Cuenta para poder llenar y enviar este formulario.",
+        lockNoticeBtn: "Registrarse o Iniciar Sesión en Mi Cuenta",
+        authReqTitle: "🔐 Registro o inicio de sesión requerido",
+        authReqDesc: "Para poder llenar y enviar el formulario de publicación de vivienda, debes registrarte o iniciar sesión en Mi Cuenta.",
+        authReqBtn: "Ir a Mi Cuenta (Registrarse / Entrar) →",
+        authOkTitlePrefix: "✅ Cuenta verificada:",
+        authOkDesc: "Ya puedes completar y enviar el formulario para crear la publicación de la vivienda.",
+        authOkBtn: "Gestionar Mi Cuenta →",
+        lblFullName: "Nombre completo *",
+        lblEmail: "Correo electrónico *",
+        lblWhatsapp: "Número de WhatsApp *",
+        lblProvince: "Provincia *",
+        lblLocation: "Ubicación *",
+        phLocation: "Sector, urbanización, PH o zona",
+        lblOperation: "Venta o alquiler *",
+        opSale: "Venta",
+        opRent: "Alquiler",
+        opSaleRent: "Venta y Alquiler",
+        lblCategory: "Categoría *",
+        catHouse: "Casa",
+        catApt: "Apartamento",
+        catLand: "Terreno",
+        catFarm: "Finca",
+        catProject: "Proyecto",
+        catCommercial: "Local / Comercial",
+        lblArea: "M² de la propiedad *",
+        phArea: "Ej. 145",
+        lblLandArea: "M² del terreno (Casa) *",
+        phLandArea: "Ej. 350",
+        lblBedrooms: "Número de recámaras *",
+        phBedrooms: "Ej. 3",
+        lblBathrooms: "Número de baños *",
+        phBathrooms: "Ej. 2.5",
+        lblGallery: "Galería de fotos",
+        btnSendProp: "Enviar Información de Propiedad",
+        directInfoTitle: "Atención Directa",
+        footerLocLbl: "Ubicación:",
+        footerPhonesLbl: "Nuestros números :",
+        footerEmailLbl: "Correo electrónico:",
+        footerAccountLink: "👤 Acceder o Registrarme en Mi Cuenta →",
+        waDirectLbl: "WhatsApp Inmediato",
+        cookieTitle: "Aviso de Cookies",
+        cookieDesc: "Utilizamos cookies técnicas y de analítica para mejorar tu experiencia de navegación y recordar tus preferencias en BUYANDRENT24. Debes aceptar las cookies para continuar usando el sitio.",
+        cookieAcceptBtn: "Aceptar Cookies"
+      },
+      en: {
+        seoTitle: "List Property | BUYANDRENT24 – Real Estate in Panama",
+        seoDesc: "Submit details and photos of your home or property for sale or rent in Panama with BUYANDRENT24 (+15 years of experience).",
+        brandSub: "Panama Real Estate",
+        navHome: "Home",
+        navAbout: "About Us",
+        navCatalog: "Properties",
+        navContact: "Contact",
+        navAccount: "My Account",
+        navBlog: "Blog",
+        ctaCatalog: "View Catalog",
+        bannerTag: "BUYANDRENT24 · +15 Years in Panama",
+        bannerTitle: "List Home or Property",
+        bannerSub: "Over 15 years of experience in real estate across Panama. Complete your property details and photo gallery for sale or rent to create its listing.",
+        propFormTitle: "Home or Property Details",
+        propFormSub: "Complete your property details for sale or rent in Panama.",
+        lockNoticeText: "You must register or sign in to My Account to fill out and submit this form.",
+        lockNoticeBtn: "Register or Sign In to My Account",
+        authReqTitle: "🔐 Registration or sign-in required",
+        authReqDesc: "To fill out and submit the property listing form, you must register or sign in to My Account.",
+        authReqBtn: "Go to My Account (Register / Sign In) →",
+        authOkTitlePrefix: "✅ Verified account:",
+        authOkDesc: "You can now complete and submit the form to create the property listing.",
+        authOkBtn: "Manage My Account →",
+        lblFullName: "Full Name *",
+        lblEmail: "Email Address *",
+        lblWhatsapp: "WhatsApp Number *",
+        lblProvince: "Province *",
+        lblLocation: "Location *",
+        phLocation: "Area, development, PH or neighborhood",
+        lblOperation: "Sale or rent *",
+        opSale: "Sale",
+        opRent: "Rent",
+        opSaleRent: "Sale & Rent",
+        lblCategory: "Category *",
+        catHouse: "House",
+        catApt: "Apartment",
+        catLand: "Land",
+        catFarm: "Farm",
+        catProject: "Project",
+        catCommercial: "Commercial / Retail",
+        lblArea: "Property M² *",
+        phArea: "E.g. 145",
+        lblLandArea: "Land M² (House) *",
+        phLandArea: "E.g. 350",
+        lblBedrooms: "Number of bedrooms *",
+        phBedrooms: "E.g. 3",
+        lblBathrooms: "Number of bathrooms *",
+        phBathrooms: "E.g. 2.5",
+        lblGallery: "Photo gallery",
+        btnSendProp: "Submit Property Details",
+        directInfoTitle: "Direct Contact",
+        footerLocLbl: "Location:",
+        footerPhonesLbl: "Our numbers :",
+        footerEmailLbl: "Email:",
+        footerAccountLink: "👤 Sign In or Register in My Account →",
+        waDirectLbl: "Instant WhatsApp",
+        cookieTitle: "Cookie Notice",
+        cookieDesc: "We use technical and analytics cookies to improve your browsing experience and remember your preferences on BUYANDRENT24. Please accept cookies to continue using the site.",
+        cookieAcceptBtn: "Accept Cookies"
+      }
+    };
+
+    let currentLang = localStorage.getItem("br24_lang") === "en" ? "en" : "es";
+    let isAuthenticated = false;
+    let currentUserData = null;
+    let galleryItems = [];
+
+    function applyLanguageTexts() {
+      const dict = translations[currentLang];
+      document.title = dict.seoTitle;
+      document.getElementById("seo-desc").setAttribute("content", dict.seoDesc);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById("pr-location").placeholder = dict.phLocation;
+      document.getElementById("pr-area").placeholder = dict.phArea;
+      document.getElementById("pr-land-area").placeholder = dict.phLandArea;
+      document.getElementById("pr-bedrooms").placeholder = dict.phBedrooms;
+      document.getElementById("pr-bathrooms").placeholder = dict.phBathrooms;
+      document.getElementById("lock-notice-text").textContent = dict.lockNoticeText;
+      document.getElementById("lock-notice-btn").textContent = dict.lockNoticeBtn;
+
+      refreshAuthBannerTexts();
+      renderGalleryPreview();
+    }
+
+    window.setLanguage = (lang) => {
+      currentLang = lang === "en" ? "en" : "es";
+      localStorage.setItem("br24_lang", currentLang);
+      document.documentElement.lang = currentLang;
+
+      document.getElementById("btn-lang-es").classList.toggle("active", currentLang === "es");
+      document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+
+      applyLanguageTexts();
+    };
+
+    window.toggleLandAreaField = () => {
+      const cat = document.getElementById("pr-category").value;
+      const landGroup = document.getElementById("land-area-group");
+      const landInput = document.getElementById("pr-land-area");
+      const isHouse = cat === "Casa";
+      landGroup.style.display = isHouse ? "block" : "none";
+      landInput.required = isHouse;
+      landInput.disabled = !isAuthenticated || !isHouse;
+      if (!isHouse) landInput.value = "";
+    };
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      document.getElementById("nav-links").classList.toggle("open");
+    });
+    window.closeNav = () => document.getElementById("nav-links").classList.remove("open");
+
+    function refreshAuthBannerTexts() {
+      const dict = translations[currentLang];
+      const banner = document.getElementById("auth-gate-banner");
+      const titleEl = document.getElementById("auth-gate-title");
+      const descEl = document.getElementById("auth-gate-desc");
+      const btnEl = document.getElementById("auth-gate-btn");
+      const user = auth.currentUser;
+
+      if (isAuthenticated && user) {
+        banner.classList.add("authenticated");
+        const displayName = (currentUserData && (currentUserData.fullName || currentUserData.name)) || user.displayName || user.email || "Usuario";
+        titleEl.textContent = `${dict.authOkTitlePrefix} ${displayName}`;
+        descEl.textContent = dict.authOkDesc;
+        btnEl.textContent = dict.authOkBtn;
+        btnEl.className = "btn btn-outline btn-sm";
+      } else {
+        banner.classList.remove("authenticated");
+        titleEl.textContent = dict.authReqTitle;
+        descEl.textContent = dict.authReqDesc;
+        btnEl.textContent = dict.authReqBtn;
+        btnEl.className = "btn btn-gold";
+      }
+    }
+
+    function updateAuthUI(user, profile = null) {
+      isAuthenticated = Boolean(user);
+      currentUserData = profile;
+
+      document.querySelectorAll(".gated-input").forEach(el => {
+        el.disabled = !isAuthenticated;
+      });
+      document.getElementById("lock-notice-propiedad").style.display = isAuthenticated ? "none" : "block";
+
+      if (isAuthenticated && user) {
+        const fullName = (profile && (profile.fullName || profile.name)) || user.displayName || "";
+        const email = user.email || (profile && profile.email) || "";
+        const phone = (profile && (profile.whatsapp || profile.phone)) || "";
+
+        if (fullName && !document.getElementById("pr-name").value) {
+          document.getElementById("pr-name").value = fullName;
+        }
+        if (email && !document.getElementById("pr-email").value) {
+          document.getElementById("pr-email").value = email;
+        }
+        if (phone && !document.getElementById("pr-whatsapp").value) {
+          document.getElementById("pr-whatsapp").value = phone;
+        }
+        toggleLandAreaField();
+      }
+
+      refreshAuthBannerTexts();
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        updateAuthUI(null, null);
+        return;
+      }
+      let profile = null;
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (snap.exists()) profile = snap.data();
+      } catch (_) {}
+      updateAuthUI(user, profile);
+    });
+
+    function initCookieGate() {
+      if (localStorage.getItem("br24_cookies_accepted") !== "true") {
+        document.getElementById("cookie-overlay").classList.add("show");
+      }
+    }
+
+    window.acceptCookies = async () => {
+      localStorage.setItem("br24_cookies_accepted", "true");
+      document.getElementById("cookie-overlay").classList.remove("show");
+      logEvent(analytics, "cookies_accepted", { lang: currentLang, page: "contact.html" });
+
+      try {
+        let sid = sessionStorage.getItem("br24_sid");
+        if (!sid) {
+          sid = "BR24-" + Math.floor(100000 + Math.random() * 900000);
+          sessionStorage.setItem("br24_sid", sid);
+        }
+        const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+        await setDoc(doc(db, "visitor_sessions", sid), {
+          cookieId: sid,
+          lang: currentLang.toUpperCase(),
+          device: isMobile ? "Móvil" : "Escritorio",
+          lastSeen: serverTimestamp()
+        }, { merge: true });
+      } catch (_) {}
+    };
+
+    (async () => {
+      try {
+        const snap = await getDoc(doc(db, "site_settings", "general"));
+        if (snap.exists() && snap.data().whatsapp1) {
+          const digits = snap.data().whatsapp1.replace(/\D/g, "");
+          if (digits) {
+            document.getElementById("wa-floating-btn").href = `https://wa.me/${digits}`;
+            document.getElementById("side-wa-link").href = `https://wa.me/${digits}`;
+            document.getElementById("side-wa-link").textContent = `💬 ${snap.data().whatsapp1}`;
+          }
+        }
+      } catch (_) {}
+    })();
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // Comprime imágenes en el navegador para optimizar subida y evitar exceder límites
+    function compressImageFile(file, maxSide = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            canvas.toBlob(
+              (blob) => resolve({ blob, dataUrl }),
+              "image/jpeg",
+              quality
+            );
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderGalleryPreview() {
+      const previewEl = document.getElementById("pr-gallery-preview");
+      const removeTitle = currentLang === "en" ? "Remove photo" : "Eliminar foto";
+      previewEl.innerHTML = galleryItems.map((item, idx) => `
+        <div class="gallery-item">
+          <img src="${item.dataUrl}" alt="${escapeAttr(item.name)}" class="gallery-thumb" />
+          <button
+            type="button"
+            class="remove-photo-btn"
+            title="${removeTitle}"
+            aria-label="${removeTitle}"
+            onclick="removeGalleryPhoto(${idx})"
+          >✕</button>
+        </div>
+      `).join("");
+    }
+
+    window.removeGalleryPhoto = (idx) => {
+      galleryItems.splice(idx, 1);
+      renderGalleryPreview();
+      if (galleryItems.length === 0) {
+        document.getElementById("pr-gallery").value = "";
+      }
+    };
+
+    document.getElementById("pr-gallery").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const file of files) {
+        if (galleryItems.length >= 10) break;
+        try {
+          const { blob, dataUrl } = await compressImageFile(file, 1280, 0.78);
+          galleryItems.push({ name: file.name, blob, dataUrl });
+        } catch (_) {}
+      }
+      renderGalleryPreview();
+      e.target.value = "";
+    });
+
+    async function uploadGalleryPhotos(uid) {
+      if (!galleryItems.length) return [];
+      const urls = [];
+      const batchId = Date.now();
+
+      for (let i = 0; i < galleryItems.length; i++) {
+        const item = galleryItems[i];
+        try {
+          const safeName = String(item.name || `photo_${i}.jpg`).replace(/[^a-zA-Z0-9._-]/g, "_");
+          const fileRef = storageRef(storage, `client_properties/${uid}/${batchId}_${i}_${safeName}`);
+          const payload = item.blob || item.dataUrl;
+          await uploadBytes(fileRef, payload, { contentType: "image/jpeg" });
+          const downloadUrl = await getDownloadURL(fileRef);
+          urls.push(downloadUrl);
+        } catch (_) {
+          // Respaldo compacto si las reglas de Firebase Storage aún no permiten escritura
+          const thumbData = await new Promise((resolve) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              const scale = Math.min(1, 640 / Math.max(img.width, img.height));
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", 0.6));
+            };
+            img.onerror = () => resolve("");
+            img.src = item.dataUrl;
+          });
+          if (thumbData) urls.push(thumbData);
+        }
+      }
+      return urls;
+    }
+
+    document.getElementById("property-submission-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAuthenticated || !auth.currentUser) {
+        alert(
+          currentLang === "en"
+            ? "You must register or sign in to My Account to submit this form."
+            : "Debes registrarte o iniciar sesión en Mi Cuenta para enviar este formulario."
+        );
+        window.location.href = "myaccount.html";
+        return;
+      }
+
+      const isEn = currentLang === "en";
+      const btn = document.getElementById("pr-submit");
+      const fb = document.getElementById("pr-feedback");
+      fb.textContent = "";
+      btn.disabled = true;
+      btn.textContent = isEn ? "Uploading & sending..." : "Subiendo fotos y enviando...";
+
+      const fullName = document.getElementById("pr-name").value.trim();
+      const email = document.getElementById("pr-email").value.trim();
+      const whatsapp = document.getElementById("pr-whatsapp").value.trim();
+      const province = document.getElementById("pr-province").value;
+      const location = document.getElementById("pr-location").value.trim();
+      const operation = document.getElementById("pr-operation").value;
+      const category = document.getElementById("pr-category").value;
+      const areaM2 = document.getElementById("pr-area").value.trim();
+      const landAreaM2 = category === "Casa" ? document.getElementById("pr-land-area").value.trim() : "";
+      const bedrooms = document.getElementById("pr-bedrooms").value.trim();
+      const bathrooms = document.getElementById("pr-bathrooms").value.trim();
+
+      try {
+        const galleryUrls = await uploadGalleryPhotos(auth.currentUser.uid);
+
+        const composedMessage = [
+          `Operación: ${operation}`,
+          `Categoría: ${category}`,
+          `Ubicación: ${location} (${province})`,
+          areaM2 ? `M² propiedad: ${areaM2}` : "",
+          landAreaM2 ? `M² terreno: ${landAreaM2}` : "",
+          `Recámaras: ${bedrooms}`,
+          `Baños: ${bathrooms}`,
+          `Fotos adjuntas: ${galleryUrls.length}`
+        ].filter(Boolean).join(" | ");
+
+        await addDoc(collection(db, "inquiries"), {
+          type: "PUBLICACION_VIVIENDA",
+          userId: auth.currentUser.uid,
+          name: fullName,
+          email,
+          phone: whatsapp,
+          whatsapp,
+          province,
+          location,
+          operation,
+          category,
+          areaM2: areaM2 ? Number(areaM2) : null,
+          landAreaM2: landAreaM2 ? Number(landAreaM2) : null,
+          bedrooms: bedrooms ? Number(bedrooms) : 0,
+          bathrooms: bathrooms ? Number(bathrooms) : 0,
+          gallery: galleryUrls,
+          subject: `${operation} (${category}) – ${location}, ${province}`,
+          message: composedMessage,
+          status: "Nueva",
+          createdAt: serverTimestamp()
+        });
+
+        document.getElementById("property-submission-form").reset();
+        galleryItems = [];
+        renderGalleryPreview();
+        updateAuthUI(auth.currentUser, currentUserData);
+        fb.style.color = "#15803d";
+        fb.textContent = isEn
+          ? "✅ Property listing details sent to our inbox."
+          : "✅ Información de la vivienda enviada para su publicación.";
+        logEvent(analytics, "property_listing_submitted", { category, operation });
+      } catch (err) {
+        console.error("Error al enviar propiedad:", err);
+        fb.style.color = "#b91c1c";
+        fb.textContent = isEn
+          ? `❌ Error sending property details (${err?.code || "error"}).`
+          : `❌ No se pudo enviar la información de la propiedad (${err?.code || "error"}).`;
+      } finally {
+        btn.disabled = !isAuthenticated;
+        btn.textContent = translations[currentLang].btnSendProp;
+      }
+    });
+
+    initCookieGate();
+    setLanguage(currentLang);
+  </script>
+</body>
+</html>
