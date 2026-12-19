@@ -221,14 +221,14 @@
       cursor: pointer;
     }
 
-    /* ================= HERO CON FUNDIDO AZUL IZQUIERDA + PORTADA DERECHA ================= */
+    /* ================= HERO CON FUNDIDO AZUL IZQUIERDA + PORTADA DERECHA (-35%) ================= */
     .hero {
       position: relative;
       overflow: hidden;
       background-color: var(--azul-oscuro);
       color: var(--blanco);
-      padding: 64px 0 92px;
-      min-height: 520px;
+      padding: 40px 0 64px;
+      min-height: 365px;
       display: flex;
       align-items: center;
     }
@@ -239,7 +239,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 58%;
+      object-position: right 48%;
       z-index: 0;
       pointer-events: none;
     }
@@ -250,10 +250,10 @@
       background: linear-gradient(
         90deg,
         #0C1528 0%,
-        #111E3A 34%,
-        rgba(17, 30, 58, 0.82) 50%,
-        rgba(17, 30, 58, 0.26) 72%,
-        rgba(12, 21, 40, 0.08) 100%
+        #111E3A 40%,
+        rgba(17, 30, 58, 0.72) 56%,
+        rgba(17, 30, 58, 0.16) 78%,
+        rgba(12, 21, 40, 0.02) 100%
       );
       z-index: 1;
       pointer-events: none;
@@ -265,7 +265,7 @@
     }
 
     .hero-content {
-      max-width: 680px;
+      max-width: 640px;
     }
 
     .hero-tag {
@@ -273,35 +273,44 @@
       background: rgba(252, 163, 17, 0.16);
       color: var(--amarillo);
       border: 1px solid rgba(252, 163, 17, 0.35);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(2.45rem, 4.8vw, 3.85rem);
-      line-height: 1.05;
-      margin-bottom: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.5rem, 2.85vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+      margin-bottom: 12px;
       color: var(--blanco);
       text-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
     }
 
+    .hero h1 .hero-accent {
+      color: #B3CFE5;
+      font-family: inherit;
+      font-weight: inherit;
+    }
+
     .hero p {
       color: rgba(255, 255, 255, 0.88);
-      font-size: 1rem;
+      font-size: 0.94rem;
       max-width: 580px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .hero-strip {
@@ -317,8 +326,8 @@
     }
 
     .hero-strip-item {
-      padding: 10px 16px;
-      font-size: 0.82rem;
+      padding: 8px 14px;
+      font-size: 0.78rem;
       color: rgba(255, 255, 255, 0.88);
       border-right: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
@@ -869,8 +878,11 @@
 
     @media (max-width: 720px) {
       .hero {
-        padding: 44px 0 74px;
+        padding: 32px 0 50px;
         min-height: auto;
+      }
+      .hero-bg-photo {
+        object-position: center 55%;
       }
       .hero-scrim {
         background: linear-gradient(
@@ -959,7 +971,7 @@
     <div class="container">
       <div class="hero-content">
         <span class="hero-tag" data-i18n="heroTag">Bienes Raíces, Inversión y Relocation · Panamá</span>
-        <h1 data-i18n="heroTitle">BUYANDRENT24 SUS ASESORES INMOBILIARIOS DE CONFIANZA EN PANAMA , ESPECIALIZADOS EN PLAYA.</h1>
+        <h1 data-i18n-html="heroTitle">BUYANDRENT24 sus asesores inmobiliarios de confianza en Panamá, <span class="hero-accent">especializados en playa.</span></h1>
         <p data-i18n="heroSubtitle">
           Más de 15 años de experiencia en el sector inmobiliario en Panamá. Asesoría en propiedades,inmuebles, inversión y relocation en Panamá.
         </p>
@@ -1196,7 +1208,7 @@
         navBlog: "Blog",
         ctaCatalog: "Ver Catálogo",
         heroTag: "Bienes Raíces, Inversión y Relocation · Panamá",
-        heroTitle: "BUYANDRENT24 SUS ASESORES INMOBILIARIOS DE CONFIANZA EN PANAMA , ESPECIALIZADOS EN PLAYA.",
+        heroTitle: 'BUYANDRENT24 sus asesores inmobiliarios de confianza en Panamá, <span class="hero-accent">especializados en playa.</span>',
         heroSubtitle: "Más de 15 años de experiencia en el sector inmobiliario en Panamá. Asesoría en propiedades, inversión y relocation en Panamá.",
         heroBtnCatalog: "Explorar Propiedades",
         heroBtnAccount: "Mi Cuenta / Citas",
@@ -1251,7 +1263,7 @@
         navBlog: "Blog",
         ctaCatalog: "View Catalog",
         heroTag: "Real Estate, Investment & Relocation · Panama",
-        heroTitle: "Curated properties to live, invest, or relocate in Panama.",
+        heroTitle: 'Curated properties to <span class="hero-accent">live, invest, or relocate</span> in Panama.',
         heroSubtitle: "Over 15 years of experience in the real estate sector in Panama. Advisory for beach properties, investment, and relocation in Panama.",
         heroBtnCatalog: "Explore Properties",
         heroBtnAccount: "My Account / Appointments",
@@ -1417,6 +1429,11 @@
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
       });
 
       updatePriceBadge();
